@@ -35,6 +35,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # pdisp: an Android phone or tablet as a second monitor (daemon, tray app, niri touch mapping),
+    # see modules/nixos/pdisp.nix and home/niri.nix. Follows nixpkgs so its Qt is the system's Qt
+    # (the qtengine platform theme below loads into it).
+    pdisp = {
+      url = "github:randalthor17/pdisp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Qt platform theme (KDE color-scheme based), see modules/nixos/desktop.nix.
     qtengine = {
       url = "github:kossLAN/qtengine";

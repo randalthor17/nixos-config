@@ -1,6 +1,10 @@
-{ osConfig, ... }:
+{ osConfig, inputs, ... }:
 
 {
+  # Touch and pen of the pdisp monitor go to that monitor only (adds input.touch and input.tablet below).
+  imports = [ inputs.pdisp.homeManagerModules.default ];
+  programs.pdisp.niri.enable = true;
+
   # niri itself is installed system-wide (modules/nixos/desktop.nix), so this module
   # only owns the config: no session units or portal config from home-manager.
   # `package` stays at its default so the generated config is validated at

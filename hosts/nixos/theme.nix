@@ -31,6 +31,6 @@
       size = 24;
     };
 
-    qtStyle = "Fusion";
+    qtStyle = "kvantum";
   };
 }
