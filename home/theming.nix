@@ -40,8 +40,8 @@ in
 
   # ---- material-dms-themes: the DankMaterialShell look on Dux's colors
   # Dux owns gtk.css (so the module only runs its idempotent installer at activation), qtengine selects Kvantum
-  # (theme.qtStyle), the Flatpak override below is merged with the module's. Quick Controls stays off: it would
-  # apply to every QML program, Dux included.
+  # (theme.qtStyle), the Flatpak override below is merged with the module's. Kirigami apps use the stock style: Kvantum draws their
+  # controls and kdeglobals gives the colors (no wrapper, no patched Kirigami).
   programs.material-dms-themes = {
     enable = true;
     gtk = {
@@ -49,8 +49,6 @@ in
       activate = true;
     };
     kvantum.enable = true;
-    # Kirigami apps: Material style for these only (the global setting would also hit Dux's QML)
-    quickControls.apps = [ osConfig.programs.kdeconnect.package ];
   };
 
   # ---- Fonts ---------------------------------------------------------------
