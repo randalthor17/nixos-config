@@ -120,11 +120,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795598639,
-        "narHash": "sha256-6EHAo+6Jgj41KzI/vnfFB0EaiOxhWJSO0TftzGkeeoM=",
+        "lastModified": 1795598879,
+        "narHash": "sha256-aMU3nv0LqJBgNyV1QXEdclPmGnwLxkpIYLKQqK6rDSw=",
         "owner": "randalthor17",
         "repo": "material-dms-themes",
-        "rev": "38f36933028594d826c34747a40b67ada489d390",
+        "rev": "80de07e18c46476153c238b412a1d7a7b06afc74",
         "type": "github"
       },
       "original": {

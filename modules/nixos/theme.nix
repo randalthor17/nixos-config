@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   inputs,
   ...
 }:
@@ -32,7 +31,10 @@ let
     };
 in
 {
-  imports = [ inputs.qtengine.nixosModules.default ];
+  imports = [
+    inputs.qtengine.nixosModules.default
+    inputs.material-dms-themes.nixosModules.default
+  ];
 
   options.theme = {
     fonts = {
@@ -97,11 +99,8 @@ in
     # Its config is per user, seeded by home/theming.nix.
     programs.qtengine.enable = true;
 
-    # Kvantum is a QStyle plugin: qtengine loads it by name (theme.qtStyle = "kvantum"). The MaterialDMS theme in
-    # ~/.config/Kvantum comes from material-dms-themes.
-    environment.systemPackages = lib.optionals (lib.toLower cfg.qtStyle == "kvantum") [
-      pkgs.qt6Packages.qtstyleplugin-kvantum
-      pkgs.libsForQt5.qtstyleplugin-kvantum
-    ];
+    # adw-gtk3 + Kvantum on the host; with Flatpak on, also their Flatpak extensions and a system-wide override
+    # (the per-user look is in home/theming.nix). Kvantum is what theme.qtStyle = "kvantum" loads through qtengine.
+    programs.material-dms-themes.enable = true;
   };
 }
