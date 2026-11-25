@@ -49,6 +49,8 @@ in
       activate = true;
     };
     kvantum.enable = true;
+    # Kirigami apps: Material style for these only (the global setting would also hit Dux's QML)
+    quickControls.apps = [ osConfig.programs.kdeconnect.package ];
   };
 
   # ---- Fonts ---------------------------------------------------------------
@@ -190,9 +192,15 @@ in
         "xdg-data/themes:ro"
       ]
       # the themes' own paths (Kvantum, Quick Controls conf), without those already listed
-      ++ lib.filter (p: !(lib.elem p [
-        "xdg-config/gtk-3.0:ro" "xdg-config/gtk-4.0:ro" "xdg-config/kdeglobals:ro" "xdg-data/themes:ro"
-      ])) config.programs.material-dms-themes.flatpak.override.Context.filesystems
+      ++ lib.filter (
+        p:
+        !(lib.elem p [
+          "xdg-config/gtk-3.0:ro"
+          "xdg-config/gtk-4.0:ro"
+          "xdg-config/kdeglobals:ro"
+          "xdg-data/themes:ro"
+        ])
+      ) config.programs.material-dms-themes.flatpak.override.Context.filesystems
       ++ map (dir: "~/.icons/${dir}:ro") t.icons.dirs
     );
     Environment = config.programs.material-dms-themes.flatpak.override.Environment // {
