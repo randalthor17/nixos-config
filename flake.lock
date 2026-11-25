@@ -113,6 +113,26 @@
         "type": "github"
       }
     },
+    "material-dms-themes": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795598639,
+        "narHash": "sha256-6EHAo+6Jgj41KzI/vnfFB0EaiOxhWJSO0TftzGkeeoM=",
+        "owner": "randalthor17",
+        "repo": "material-dms-themes",
+        "rev": "38f36933028594d826c34747a40b67ada489d390",
+        "type": "github"
+      },
+      "original": {
+        "owner": "randalthor17",
+        "repo": "material-dms-themes",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1791644268,
@@ -207,6 +227,7 @@
         "hid-hwre": "hid-hwre",
         "home-manager": "home-manager",
         "lazyvim": "lazyvim",
+        "material-dms-themes": "material-dms-themes",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_2",
         "pdisp": "pdisp",

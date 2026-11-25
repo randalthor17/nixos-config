@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   inputs,
   ...
 }:
@@ -95,5 +96,12 @@ in
     # Qt platform theme (Qt5 + Qt6): plugin + QT_QPA_PLATFORMTHEME=qtengine.
     # Its config is per user, seeded by home/theming.nix.
     programs.qtengine.enable = true;
+
+    # Kvantum is a QStyle plugin: qtengine loads it by name (theme.qtStyle = "kvantum"). The MaterialDMS theme in
+    # ~/.config/Kvantum comes from material-dms-themes.
+    environment.systemPackages = lib.optionals (lib.toLower cfg.qtStyle == "kvantum") [
+      pkgs.qt6Packages.qtstyleplugin-kvantum
+      pkgs.libsForQt5.qtstyleplugin-kvantum
+    ];
   };
 }

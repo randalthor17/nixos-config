@@ -49,6 +49,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # GTK/Kvantum/Flatpak look in DMS's shapes, on its colors: home/theming.nix.
+    material-dms-themes = {
+      url = "github:randalthor17/material-dms-themes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Neovim colorschemes (also what Dux Shell's neovim template targets).
     base46 = {
       url = "github:duxlabs-dev/base46";

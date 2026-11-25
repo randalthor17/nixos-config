@@ -3,6 +3,7 @@
   lib,
   pkgs,
   osConfig,
+  inputs,
   ...
 }:
 
@@ -35,6 +36,21 @@ let
     '';
 in
 {
+  imports = [ inputs.material-dms-themes.homeManagerModules.default ];
+
+  # ---- material-dms-themes: the DankMaterialShell look on Dux's colors
+  # Dux owns gtk.css (so the module only runs its idempotent installer at activation), qtengine selects Kvantum
+  # (theme.qtStyle), the Flatpak override below is merged with the module's. Quick Controls stays off: it would
+  # apply to every QML program, Dux included.
+  programs.material-dms-themes = {
+    enable = true;
+    gtk = {
+      enable = false;
+      activate = true;
+    };
+    kvantum.enable = true;
+  };
+
   # ---- Fonts ---------------------------------------------------------------
   # Packages are installed system-wide by modules/nixos/theme.nix.
   fonts.fontconfig = {
@@ -173,9 +189,13 @@ in
         "xdg-config/kdedefaults:ro"
         "xdg-data/themes:ro"
       ]
+      # the themes' own paths (Kvantum, Quick Controls conf), without those already listed
+      ++ lib.filter (p: !(lib.elem p [
+        "xdg-config/gtk-3.0:ro" "xdg-config/gtk-4.0:ro" "xdg-config/kdeglobals:ro" "xdg-data/themes:ro"
+      ])) config.programs.material-dms-themes.flatpak.override.Context.filesystems
       ++ map (dir: "~/.icons/${dir}:ro") t.icons.dirs
     );
-    Environment = {
+    Environment = config.programs.material-dms-themes.flatpak.override.Environment // {
       QT_QPA_PLATFORMTHEME = "kde";
       QT_QPA_PLATFORMTHEME_QT6 = "kde"; # host's qtengine value leaks in otherwise
       XDG_CONFIG_DIRS = "/app/etc/xdg:/etc/xdg:${configHome}/kdedefaults";
