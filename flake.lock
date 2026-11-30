@@ -100,11 +100,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795293735,
-        "narHash": "sha256-3xjrZJaP69pDDBUDSoVWdAFrPha6Uy1bYbeGNUrG6zc=",
+        "lastModified": 1795998723,
+        "narHash": "sha256-+7hWonNIZq1SDbkq/ui9SPtn0RyJaR6fk89I+pGL2Sg=",
         "owner": "pfassina",
         "repo": "lazyvim-nix",
-        "rev": "ed0d26a10f37ced3e750c248f670567ea6fbda3f",
+        "rev": "431f7278d2b9461cc5451b564b8d86bcf7e024b9",
         "type": "github"
       },
       "original": {
@@ -120,11 +120,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796019878,
-        "narHash": "sha256-5VPUShluLwq505RYbTvMkRKZFjILhxjae3IRlE1QhUs=",
+        "lastModified": 1796020720,
+        "narHash": "sha256-LmxuPYLvy2ON3V/+HCoh6TIR6ZTPklrEYRXIOO/X4iI=",
         "owner": "randalthor17",
         "repo": "material-dms-themes",
-        "rev": "88d540d14dd0b159c3979abb4e58010a5e884b6e",
+        "rev": "bf164ea3b0cb6fee10382bbab68a0f9c427e4848",
         "type": "github"
       },
       "original": {
