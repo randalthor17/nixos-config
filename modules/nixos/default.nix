@@ -11,5 +11,6 @@
     ./fonts.nix
     ./theme.nix
     ./users.nix
+    ./virtualization.nix
   ];
 }
