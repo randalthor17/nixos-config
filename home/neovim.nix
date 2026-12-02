@@ -1,10 +1,14 @@
 {
+  config,
   pkgs,
   inputs,
   osConfig,
   ...
 }:
 
+let
+  llamaPort = 8012;
+in
 {
   imports = [ inputs.lazyvim.homeManagerModules.default ];
 
@@ -105,6 +109,64 @@
       }
     '';
 
+    # Local AI autocomplete (Tabnine-style ghost text as you type): llama.vim
+    # against the llama-server user service below. Tab accepts the whole
+    # suggestion, S-Tab one line, M-w one word, C-j/C-k cycle; these are
+    # buffer-local and only mapped while a suggestion is shown. The default
+    # trigger/word keys start with <leader> (space), which would stall every
+    # space typed in insert mode, so they're moved to Alt.
+    plugins.llama = ''
+      return {
+        {
+          dir = "${pkgs.vimPlugins.llama-vim}",
+          name = "llama.vim",
+          lazy = false,
+          init = function()
+            vim.g.llama_config = {
+              endpoint_fim = "http://127.0.0.1:${toString llamaPort}/infill",
+              endpoint_inst = "http://127.0.0.1:${toString llamaPort}/v1/chat/completions",
+              show_info = 0,
+              keymap_fim_trigger = "<M-l>",
+              keymap_fim_accept_word = "<M-w>",
+            }
+
+            -- :AIStart / :AIStop / :AIStatus drive the llama-fim user service.
+            local function systemctl(action, msg)
+              vim.system({ "systemctl", "--user", action, "llama-fim" }, { text = true }, function(r)
+                vim.schedule(function()
+                  if r.code == 0 then
+                    vim.notify(msg, vim.log.levels.INFO, { title = "AI autocomplete" })
+                  else
+                    vim.notify(vim.trim(r.stderr), vim.log.levels.ERROR, { title = "AI autocomplete" })
+                  end
+                end)
+              end)
+            end
+            vim.api.nvim_create_user_command("AIStart", function()
+              systemctl("start", "Server starting (model loads in a few seconds)")
+            end, { desc = "Start the local AI autocomplete server" })
+            vim.api.nvim_create_user_command("AIStop", function()
+              systemctl("stop", "Server stopped")
+            end, { desc = "Stop the local AI autocomplete server" })
+            vim.api.nvim_create_user_command("AIStatus", function()
+              local r = vim.system({ "systemctl", "--user", "is-active", "llama-fim" }, { text = true }):wait()
+              vim.notify("Server: " .. vim.trim(r.stdout), vim.log.levels.INFO, { title = "AI autocomplete" })
+            end, { desc = "Show the local AI autocomplete server state" })
+          end,
+        },
+      }
+    '';
+
+    # Never let lazy.nvim install anything: every plugin comes from Nix, and an
+    # install attempt ends in helptags writing into the read-only store (E152),
+    # aborting startup. A missing plugin is then just skipped. lazyvim-nix's
+    # init.lua template has no option for this, but spec files are read before
+    # lazy checks for missing plugins, so setting it here takes effect.
+    plugins.nix-no-install = ''
+      require("lazy.core.config").options.install.missing = false
+      return {}
+    '';
+
     plugins.lualine-trouble = ''
       return {
         "nvim-lualine/lualine.nvim",
@@ -112,6 +174,30 @@
       }
     '';
   };
+
+  # FIM model server for llama.vim, on the GPU via Vulkan (RX 9060 XT).
+  # The preset fetches Qwen2.5-Coder 3B Q8 (~3.3 GB) from Hugging Face into
+  # ~/.cache/huggingface on first start; the 7B preset is better but takes ~8 GB
+  # of VRAM. Not started at login (holds that VRAM while up):
+  #   systemctl --user start llama-fim   /   systemctl --user stop llama-fim
+  systemd.user.services.llama-fim = {
+    Unit.Description = "llama.cpp FIM server for Neovim autocomplete";
+    Service = {
+      ExecStart = "${pkgs.llama-cpp-vulkan}/bin/llama-server --fim-qwen-3b-default --host 127.0.0.1 --port ${toString llamaPort}";
+      Restart = "on-failure";
+      RestartSec = 10; # first start may race the network
+    };
+  };
+
+  # Neovim's bytecode cache (vim.loader, ~/.cache/nvim/luac) is keyed by path and
+  # trusts mtime + size. Files in the store all have mtime 1, and a regenerated
+  # spec usually only differs in a same-length store hash, so after a rebuild
+  # nvim keeps running the old spec. Once those old store paths are garbage
+  # collected, lazy.nvim sees "missing" plugins, tries to install them and dies
+  # writing helptags into the store (E152). Drop the cache on every switch.
+  home.activation.clearNvimLuaCache = config.lib.dag.entryAfter [ "linkGeneration" ] ''
+    run rm -rf "${config.xdg.cacheHome}/nvim/luac"
+  '';
 
   # Keep Neovide enabled globally since lazyvim-nix focuses on nvim
   programs.neovide.enable = true;
