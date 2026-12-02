@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
   vestaRepo = pkgs.callPackage ../../pkgs/vesta-flatpak/repo.nix { };
@@ -35,19 +35,6 @@ in
     packages = [
       "org.qbittorrent.qBittorrent"
 
-      # ATK/VXE mouse configurator, only shipped as a release bundle
-      # (https://github.com/NasirA1991/atk-control). hidraw access comes from
-      # the udev rules in hosts/nixos/default.nix. Bump url + sha256 to update
-      # (sha256 is in the release's SHA256SUMS).
-      rec {
-        appId = "io.github.atkcontrol.AtkControl";
-        sha256 = "74843a3f775ad4506d4460f811debdd1be1ce612cca8b514fd694e390a528656";
-        bundle = "${pkgs.fetchurl {
-          url = "https://github.com/NasirA1991/atk-control/releases/download/v0.9.5/atk-control-0.9.5-x86_64.flatpak";
-          inherit sha256;
-        }}";
-      }
-
       # VESTA crystal viewer, from the local repo built out of
       # pkgs/vesta-flatpak/*.yml. (A .flatpak bundle can't be used: bundles
       # drop the extra-data info.) The repo only holds a wrapper; VESTA itself
@@ -58,7 +45,25 @@ in
         appId = "org.jp_minerals.VESTA";
         origin = "vesta-local";
       }
-    ];
+    ]
+    # Apps only shipped as .flatpak files on GitHub releases (ATK Control,
+    # ArtCraft), pinned in pkgs/flatpak-bundles.json. A GitHub Actions job
+    # (.github/workflows/bump-flatpaks.yml) bumps them daily, or run
+    # pkgs/bump-flatpak-bundles.sh. A new sha256 makes nix-flatpak reinstall the
+    # app on rebuild (data in ~/.var/app is kept). To add one: an entry with
+    # repo + asset suffix, then run the script.
+    # ATK Control's hidraw access: udev rules in hosts/nixos/default.nix.
+    ++ lib.mapAttrsToList (appId: b: {
+      inherit appId;
+      inherit (b) sha256;
+      bundle = "${pkgs.fetchurl { inherit (b) url sha256; }}";
+    }) (lib.importJSON ../../pkgs/flatpak-bundles.json);
+    # Flathub apps + every runtime (incl. the bundles' runtimes): weekly, and on
+    # each rebuild. Bundles: pkgs/flatpak-bundles.json. VESTA: see above.
+    update.auto = {
+      enable = true;
+      onCalendar = "weekly";
+    };
     remotes = [
       {
         name = "flathub";

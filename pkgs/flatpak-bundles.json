@@ -1,0 +1,16 @@
+{
+  "io.github.atkcontrol.AtkControl": {
+    "repo": "NasirA1991/atk-control",
+    "asset": "-x86_64.flatpak",
+    "version": "v0.9.5",
+    "url": "https://github.com/NasirA1991/atk-control/releases/download/v0.9.5/atk-control-0.9.5-x86_64.flatpak",
+    "sha256": "74843a3f775ad4506d4460f811debdd1be1ce612cca8b514fd694e390a528656"
+  },
+  "ai.storyteller.artcraft-launcher": {
+    "repo": "storytold/craft-launcher",
+    "asset": "-linux-x86_64.flatpak",
+    "version": "v0.20.7",
+    "url": "https://github.com/storytold/craft-launcher/releases/download/v0.20.7/artcraft-launcher-0.20.7-linux-x86_64.flatpak",
+    "sha256": "d42dc4a77a04542fd22be19a9a6cc5ad7aec9eb8eb0f68ad53071325d9cad045"
+  }
+}

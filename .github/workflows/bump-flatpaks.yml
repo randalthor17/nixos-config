@@ -1,0 +1,31 @@
+name: Bump flatpak bundles
+
+# Daily: move pkgs/flatpak-bundles.json to each app's latest GitHub release and
+# commit it. Pull + rebuild to install; nix-flatpak reinstalls on a new sha256.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bump to latest releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash pkgs/bump-flatpak-bundles.sh # skip the nix shebang
+
+      - name: Commit
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          msg="Bump flatpak bundles: $(git diff -U0 pkgs/flatpak-bundles.json | grep -oP '^\+\s*"version": "\K[^"]+' | paste -sd, -)"
+          git commit -am "$msg"
+          git push
