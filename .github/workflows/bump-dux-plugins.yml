@@ -33,7 +33,7 @@ jobs:
               (builtins.attrValues (builtins.removeAttrs files
                 (builtins.filter (n: builtins.match "\\.config/dms/plugins/.*" n == null)
                   (builtins.attrNames files)))))' |
-            while read -r dir; do
+            while read -r dir || [ -n "$dir" ]; do
               test -f "$dir/plugin.json" || { echo "missing plugin.json in $dir"; exit 1; }
               echo "ok: $dir"
             done

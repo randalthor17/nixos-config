@@ -17,6 +17,18 @@
   };
 
   home.packages = with pkgs; [
+    # Bump only the Dux plugins (flake inputs named dux-plugin-*) and switch.
+    # The same bump runs daily in .github/workflows/bump-dux-plugins.yml.
+    (writeShellApplication {
+      name = "update-plugins";
+      runtimeInputs = [ jq ];
+      text = ''
+        cd "$NH_FLAKE"
+        mapfile -t inputs < <(jq -r '.nodes.root.inputs | keys[] | select(startswith("dux-plugin-"))' flake.lock)
+        nix flake update "''${inputs[@]}"
+        nh os switch
+      '';
+    })
     wl-clipboard
     ripgrep
     fd
