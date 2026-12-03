@@ -31,6 +31,7 @@
       size = 24;
     };
 
-    qtStyle = "kvantum";
+    # Qt style: qtengine's own (Fusion) unless material.enable, which makes it Kvantum
+    material.enable = false;
   };
 }

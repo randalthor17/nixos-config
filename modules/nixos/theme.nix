@@ -84,8 +84,15 @@ in
 
     qtStyle = mkOption {
       type = types.str;
-      default = "Fusion";
+      default = if cfg.material.enable then "kvantum" else "Fusion";
+      defaultText = lib.literalExpression "if theme.material.enable then \"kvantum\" else \"Fusion\"";
       description = "Qt widget style (host apps via qtengine, flatpak KDE apps via kdeglobals).";
+    };
+
+    material.enable = mkOption {
+      type = types.bool;
+      default = false;
+      description = "material-dms-themes: the DankMaterialShell look (Kvantum for Qt, GTK stylesheet, Flatpak override). Off removes all of it.";
     };
   };
 
@@ -101,6 +108,6 @@ in
 
     # adw-gtk3 + Kvantum on the host; with Flatpak on, also their Flatpak extensions and a system-wide override
     # (the per-user look is in home/theming.nix). Kvantum is what theme.qtStyle = "kvantum" loads through qtengine.
-    programs.material-dms-themes.enable = true;
+    programs.material-dms-themes.enable = cfg.material.enable;
   };
 }
