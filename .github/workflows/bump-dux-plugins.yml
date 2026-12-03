@@ -1,6 +1,6 @@
 name: Bump Dux plugins
 
-# Daily: update the flake inputs named dux-plugin-* (home/dux-plugins.nix),
+# Daily: update the flake inputs named dux-plugin-* (modules/nixos/dux-plugins.nix),
 # check every plugin still resolves to a folder with a plugin.json, and commit
 # flake.lock. Pull + rebuild to install. Locally: `update-plugins`.
 on:
@@ -27,16 +27,13 @@ jobs:
       - name: Check plugin folders
         run: |
           git diff --quiet flake.lock && exit 0
-          # Realises each plugin source; fails if a repo moved or dropped its folder.
-          nix eval --raw .#nixosConfigurations.nixos.config.home-manager.users.rand.home.file \
-            --apply 'files: builtins.concatStringsSep "\n" (map (f: toString f.source)
-              (builtins.attrValues (builtins.removeAttrs files
-                (builtins.filter (n: builtins.match "\\.config/dms/plugins/.*" n == null)
-                  (builtins.attrNames files)))))' |
-            while read -r dir || [ -n "$dir" ]; do
-              test -f "$dir/plugin.json" || { echo "missing plugin.json in $dir"; exit 1; }
-              echo "ok: $dir"
-            done
+          # Fetches/builds each plugin (pathExists realises it) and lists the
+          # ones without a plugin.json: a repo moved or dropped its folder.
+          missing=$(nix eval --json .#nixosConfigurations.nixos.config.environment.etc \
+            --apply 'etc: builtins.filter (n: builtins.match "xdg/quickshell/dms-plugins/.*" n != null
+              && !builtins.pathExists "${etc.${n}.source}/plugin.json") (builtins.attrNames etc)')
+          echo "plugins missing plugin.json: $missing"
+          [ "$missing" = "[]" ]
 
       - name: Commit
         run: |

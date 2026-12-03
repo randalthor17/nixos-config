@@ -26,7 +26,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Dux Shell plugins (linked into ~/.config/dms/plugins by home/dux-plugins.nix).
+    # Dux Shell plugins (system plugins in /etc, see modules/nixos/dux-plugins.nix).
     # Inputs named dux-plugin-* are bumped by .github/workflows/bump-dux-plugins.yml
     # and the `update-plugins` alias (home/shell.nix); keep the prefix.
     dux-plugin-nix-monitor.url = "github:antonjah/nix-monitor";

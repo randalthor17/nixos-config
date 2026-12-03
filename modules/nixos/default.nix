@@ -8,6 +8,7 @@
     ./services.nix
     ./pdisp.nix
     ./desktop.nix
+    ./dux-plugins.nix
     ./fonts.nix
     ./theme.nix
     ./users.nix
