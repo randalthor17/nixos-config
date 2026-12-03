@@ -16,6 +16,117 @@
         "type": "github"
       }
     },
+    "dux-plugin-device-batteries": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793700905,
+        "narHash": "sha256-5YvrBcDiFcO/6RtESRdk5qN+VbXSF389RsAf3w71dQY=",
+        "owner": "joshii-h",
+        "repo": "dms-device-batteries",
+        "rev": "0c5110eaecff56255b36a38bb6f1fb568cd66f14",
+        "type": "github"
+      },
+      "original": {
+        "owner": "joshii-h",
+        "repo": "dms-device-batteries",
+        "type": "github"
+      }
+    },
+    "dux-plugin-emoji-launcher": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794595716,
+        "narHash": "sha256-pTXb+f5mHgRkfLHlXrp/QJXP8156VgzQ13kXv8a0rto=",
+        "owner": "devnullvoid",
+        "repo": "dms-emoji-launcher",
+        "rev": "cd7bbba76c0d9b8da65337de5125659846e1ce5c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "devnullvoid",
+        "repo": "dms-emoji-launcher",
+        "type": "github"
+      }
+    },
+    "dux-plugin-fcitx5-indicator": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792773305,
+        "narHash": "sha256-p3RIkI0ffGbxxpkEYmCwLNmSCQyp+gw+bJcnPSHpT4E=",
+        "owner": "Nixie24",
+        "repo": "dux-plugin-fcitx5-indicator",
+        "rev": "0adcb53fc75c422e9cdc9281540d51f3e9e986b8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Nixie24",
+        "repo": "dux-plugin-fcitx5-indicator",
+        "type": "github"
+      }
+    },
+    "dux-plugin-hthienloc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796275303,
+        "narHash": "sha256-IythbaAjl3ZC9vu6OnbB58w4gGYWpO/oWIfPMaGUrkU=",
+        "owner": "hthienloc",
+        "repo": "dms-plugins",
+        "rev": "57e2d433a752066e8c859a87601248267a49a6f7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hthienloc",
+        "repo": "dms-plugins",
+        "type": "github"
+      }
+    },
+    "dux-plugin-nix-monitor": {
+      "locked": {
+        "lastModified": 1771568669,
+        "narHash": "sha256-lTbQ13lQ3ZPNkdnFmxAMGf1Gjx//80lDDlcJR8msREI=",
+        "owner": "antonjah",
+        "repo": "nix-monitor",
+        "rev": "ef3db9d5a525ddf41355e8c456b40d56480a6626",
+        "type": "github"
+      },
+      "original": {
+        "owner": "antonjah",
+        "repo": "nix-monitor",
+        "type": "github"
+      }
+    },
+    "dux-plugin-official": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796138016,
+        "narHash": "sha256-xdrjkkaByuyUFypgMLKdKs+9y0RdzqI1JTeUnx1lqp4=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugins",
+        "rev": "f1a7714d97cca1da09d08ab488499a8d8a23794c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugins",
+        "type": "github"
+      }
+    },
+    "dux-plugin-wallarchy": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790313028,
+        "narHash": "sha256-2ILor1ySzdtWC2AdyU14NMUSCdDwzO10UpDKlhiUckk=",
+        "owner": "alamin147",
+        "repo": "wallarchyDms",
+        "rev": "5b83aa33cc64e9f940e95e1b5f3d74ccd25478ae",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alamin147",
+        "repo": "wallarchyDms",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -81,11 +192,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796197582,
-        "narHash": "sha256-QDTtyrKurbst6a/21bVTcRs9Ag7zOe19q+78gf2pDMk=",
+        "lastModified": 1796309565,
+        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "877b0e8cbd1f7c53fd534578a9460ab82eb09cc8",
+        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
         "type": "github"
       },
       "original": {
@@ -223,6 +334,13 @@
     "root": {
       "inputs": {
         "base46": "base46",
+        "dux-plugin-device-batteries": "dux-plugin-device-batteries",
+        "dux-plugin-emoji-launcher": "dux-plugin-emoji-launcher",
+        "dux-plugin-fcitx5-indicator": "dux-plugin-fcitx5-indicator",
+        "dux-plugin-hthienloc": "dux-plugin-hthienloc",
+        "dux-plugin-nix-monitor": "dux-plugin-nix-monitor",
+        "dux-plugin-official": "dux-plugin-official",
+        "dux-plugin-wallarchy": "dux-plugin-wallarchy",
         "helium": "helium",
         "hid-hwre": "hid-hwre",
         "home-manager": "home-manager",
@@ -260,11 +378,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796184121,
-        "narHash": "sha256-OF7BsE/6FoxHY0GVDVgCIhHHDH3UR7Bs45/Etg4HG4I=",
+        "lastModified": 1796272708,
+        "narHash": "sha256-FBoohwWijCJxc6tnkBSs6j0jBmDaKogwC/FJ8mLe5ME=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "97727b732476f0eb8a4b92a40f95beea8089ccfc",
+        "rev": "bcbb543bca0470d9da9125d5626d7a67be4a928a",
         "type": "github"
       },
       "original": {

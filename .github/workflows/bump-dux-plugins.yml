@@ -1,0 +1,47 @@
+name: Bump Dux plugins
+
+# Daily: update the flake inputs named dux-plugin-* (home/dux-plugins.nix),
+# check every plugin still resolves to a folder with a plugin.json, and commit
+# flake.lock. Pull + rebuild to install. Locally: `update-plugins`.
+on:
+  schedule:
+    - cron: "47 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Update plugin inputs
+        run: |
+          mapfile -t inputs < <(jq -r '.nodes.root.inputs | keys[] | select(startswith("dux-plugin-"))' flake.lock)
+          nix flake update "${inputs[@]}"
+
+      - name: Check plugin folders
+        run: |
+          git diff --quiet flake.lock && exit 0
+          # Realises each plugin source; fails if a repo moved or dropped its folder.
+          nix eval --raw .#nixosConfigurations.nixos.config.home-manager.users.rand.home.file \
+            --apply 'files: builtins.concatStringsSep "\n" (map (f: toString f.source)
+              (builtins.attrValues (builtins.removeAttrs files
+                (builtins.filter (n: builtins.match "\\.config/dms/plugins/.*" n == null)
+                  (builtins.attrNames files)))))' |
+            while read -r dir; do
+              test -f "$dir/plugin.json" || { echo "missing plugin.json in $dir"; exit 1; }
+              echo "ok: $dir"
+            done
+
+      - name: Commit
+        run: |
+          git diff --quiet flake.lock && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump Dux plugins"
+          git push

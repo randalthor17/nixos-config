@@ -26,6 +26,35 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Dux Shell plugins (linked into ~/.config/dms/plugins by home/dux-plugins.nix).
+    # Inputs named dux-plugin-* are bumped by .github/workflows/bump-dux-plugins.yml
+    # and the `update-plugins` alias (home/shell.nix); keep the prefix.
+    dux-plugin-nix-monitor.url = "github:antonjah/nix-monitor";
+    dux-plugin-official = {
+      url = "github:duxlabs-dev/dux-plugins";
+      flake = false;
+    };
+    dux-plugin-device-batteries = {
+      url = "github:joshii-h/dms-device-batteries";
+      flake = false;
+    };
+    dux-plugin-emoji-launcher = {
+      url = "github:devnullvoid/dms-emoji-launcher";
+      flake = false;
+    };
+    dux-plugin-fcitx5-indicator = {
+      url = "github:Nixie24/dux-plugin-fcitx5-indicator";
+      flake = false;
+    };
+    dux-plugin-hthienloc = {
+      url = "github:hthienloc/dms-plugins";
+      flake = false;
+    };
+    dux-plugin-wallarchy = {
+      url = "github:alamin147/wallarchyDms";
+      flake = false;
+    };
+
     # Declarative flatpaks (qBittorrent), see modules/nixos/services.nix.
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
