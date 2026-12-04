@@ -14,6 +14,7 @@
     ./kdeconnect.nix
     ./dev.nix
     ./neovim.nix
+    ./matlab
   ];
 
   home.username = "rand";
