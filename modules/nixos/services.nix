@@ -1,8 +1,5 @@
 { lib, pkgs, ... }:
 
-let
-  vestaRepo = pkgs.callPackage ../../pkgs/vesta-flatpak/repo.nix { };
-in
 {
   networking.networkmanager.enable = true;
 
@@ -35,15 +32,12 @@ in
     packages = [
       "org.qbittorrent.qBittorrent"
 
-      # VESTA crystal viewer, from the local repo built out of
-      # pkgs/vesta-flatpak/*.yml. (A .flatpak bundle can't be used: bundles
-      # drop the extra-data info.) The repo only holds a wrapper; VESTA itself
-      # is downloaded from jp-minerals.org on install (hash-pinned in the
-      # manifest) and must not be committed here, the repo is public.
-      # To update: rebuild with flatpak-builder --repo=pkgs/vesta-flatpak/repo.
+      # VESTA crystal viewer, from the flats remote (github.com/randalthor17/flats builds and publishes it in CI; a .flatpak
+      # bundle can't be used: bundles drop the extra-data info). The package only holds a wrapper; VESTA itself is downloaded
+      # from jp-minerals.org on install (hash-pinned in the manifest) and must not be committed anywhere public.
       {
         appId = "org.jp_minerals.VESTA";
-        origin = "vesta-local";
+        origin = "flats";
       }
     ]
     # Apps only shipped as .flatpak files on GitHub releases (ATK Control,
@@ -59,7 +53,7 @@ in
       bundle = "${pkgs.fetchurl { inherit (b) url sha256; }}";
     }) (lib.importJSON ../../pkgs/flatpak-bundles.json);
     # Flathub apps + every runtime (incl. the bundles' runtimes): weekly, and on
-    # each rebuild. Bundles: pkgs/flatpak-bundles.json. VESTA: see above.
+    # each rebuild. Bundles: pkgs/flatpak-bundles.json. VESTA: flats remote above.
     update.auto = {
       enable = true;
       onCalendar = "weekly";
@@ -70,34 +64,13 @@ in
         location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
       }
       {
-        name = "vesta-local";
-        location = "file://${vestaRepo}";
-        args = "--no-gpg-verify";
+        # Built from source by CI: the Qt style extension (user-level, home/theming.nix) and VESTA. Unsigned, HTTPS only.
+        name = "flats";
+        location = "https://randalthor17.github.io/flats/flats.flatpakrepo";
       }
     ];
 
     # Theming for flatpak apps: home/theming.nix (user-level global override).
-  };
-
-  # Keep exactly one VESTA remote (vesta-local), on every activation:
-  # - installing a .flatpak bundle (even by hand) creates a hidden
-  #   vesta<N>-origin remote each time, and they pile up. Delete them.
-  # - nix-flatpak only adds a remote if the name is missing, so after the repo
-  #   is rebuilt (new store path) vesta-local would keep the stale URL. Re-point it.
-  systemd.services.flatpak-managed-install = {
-    path = [
-      pkgs.flatpak
-      pkgs.gnugrep
-      pkgs.gnused
-    ];
-    preStart = ''
-      for n in $(grep -oE '^\[remote "vesta[0-9]*-origin"\]' /var/lib/flatpak/repo/config 2>/dev/null | sed -E 's/.*"(.*)".*/\1/'); do
-        flatpak remote-delete --system --force "$n" || true
-      done
-      if grep -q '^\[remote "vesta-local"\]' /var/lib/flatpak/repo/config 2>/dev/null; then
-        flatpak remote-modify --system --url=file://${vestaRepo} vesta-local || true
-      fi
-    '';
   };
 
   # winboat runs Windows in a container; it needs a runtime (and KVM).
