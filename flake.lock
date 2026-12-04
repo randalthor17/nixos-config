@@ -152,11 +152,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795716490,
-        "narHash": "sha256-1t9mbb3lMkGY/NDqRvlHsiybCpK2TKoWRNhRYbfF9io=",
+        "lastModified": 1796402385,
+        "narHash": "sha256-G+6tzjrnetAh5pmuQhcl/43fukVOTbxctDE1cpju1kY=",
         "owner": "oxcl",
         "repo": "nix-flake-helium-browser",
-        "rev": "e78a6de9e4c918b1b6d1bf0692f49f19e2729b1b",
+        "rev": "a3871e081775bc997ced21f51235f55d2ef8d710",
         "type": "github"
       },
       "original": {
@@ -172,11 +172,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794859028,
-        "narHash": "sha256-x8srn4X9rvgjboGbo10E+1RLsZtX83qV8JL9MK1XkYw=",
+        "lastModified": 1796406275,
+        "narHash": "sha256-3LsrqJT1INBp6ZYuVd1d6WLgjBpXL7QaWAybOVFwEZQ=",
         "owner": "randalthor17",
         "repo": "hw-re-upower-kernel-module",
-        "rev": "13902a4c9d4f673b38e2fbb3e59e75e5caf046bf",
+        "rev": "ccd48ec9f5550f97345eac5b15f9e9bda2a6e434",
         "type": "github"
       },
       "original": {
@@ -192,11 +192,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796309565,
-        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "lastModified": 1796401240,
+        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
         "type": "github"
       },
       "original": {
@@ -221,6 +221,43 @@
       "original": {
         "owner": "pfassina",
         "repo": "lazyvim-nix",
+        "type": "github"
+      }
+    },
+    "m3e": {
+      "inputs": {
+        "mcu": "mcu",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796409421,
+        "narHash": "sha256-O0JnYb2NCD+Z7Mrt0pl+4lAmqEWJa6OqGjpMCDIOmZM=",
+        "owner": "randalthor17",
+        "repo": "material-dms-themes",
+        "rev": "1f317275b382c068866c3cd2525aa815f3c8dec1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "randalthor17",
+        "repo": "material-dms-themes",
+        "type": "github"
+      }
+    },
+    "mcu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796085487,
+        "narHash": "sha256-xn5+0T0QwGl5T/xztCsEYyNJhJS5pr7SXqNRpGuqRzc=",
+        "owner": "material-foundation",
+        "repo": "material-color-utilities",
+        "rev": "fac5217ed82f8e9674d4b23e590afd33862fcd2b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "material-foundation",
+        "repo": "material-color-utilities",
         "type": "github"
       }
     },
@@ -325,12 +362,12 @@
         "hid-hwre": "hid-hwre",
         "home-manager": "home-manager",
         "lazyvim": "lazyvim",
+        "m3e": "m3e",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_2",
         "pdisp": "pdisp",
         "qtengine": "qtengine",
-        "zen-browser": "zen-browser",
-        "m3e": "m3e"
+        "zen-browser": "zen-browser"
       }
     },
     "systems": {
@@ -368,43 +405,6 @@
       "original": {
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "type": "github"
-      }
-    },
-    "m3e": {
-      "inputs": {
-        "mcu": "mcu",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796409421,
-        "narHash": "sha256-O0JnYb2NCD+Z7Mrt0pl+4lAmqEWJa6OqGjpMCDIOmZM=",
-        "owner": "randalthor17",
-        "repo": "material-dms-themes",
-        "rev": "1f317275b382c068866c3cd2525aa815f3c8dec1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "randalthor17",
-        "repo": "material-dms-themes",
-        "type": "github"
-      }
-    },
-    "mcu": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796085487,
-        "narHash": "sha256-xn5+0T0QwGl5T/xztCsEYyNJhJS5pr7SXqNRpGuqRzc=",
-        "owner": "material-foundation",
-        "repo": "material-color-utilities",
-        "rev": "fac5217ed82f8e9674d4b23e590afd33862fcd2b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "material-foundation",
-        "repo": "material-color-utilities",
         "type": "github"
       }
     }
