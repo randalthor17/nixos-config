@@ -3,7 +3,6 @@
   lib,
   pkgs,
   osConfig,
-  inputs,
   ...
 }:
 
@@ -36,21 +35,6 @@ let
     '';
 in
 {
-  imports = [ inputs.material-dms-themes.homeManagerModules.default ];
-
-  # ---- material-dms-themes: the DankMaterialShell look on Dux's colors
-  # Dux owns gtk.css (so the module only runs its idempotent installer at activation), qtengine selects Kvantum
-  # (theme.qtStyle), the Flatpak override below is merged with the module's. Kirigami apps use the stock style: Kvantum draws their
-  # controls and kdeglobals gives the colors (no wrapper, no patched Kirigami).
-  programs.material-dms-themes = {
-    enable = t.material.enable;
-    gtk = {
-      enable = false;
-      activate = true;
-    };
-    kvantum.enable = true;
-  };
-
   # ---- Fonts ---------------------------------------------------------------
   # Packages are installed system-wide by modules/nixos/theme.nix.
   fonts.fontconfig = {
@@ -180,33 +164,21 @@ in
   #   ~/.local/share/themes (theme name comes via the settings portal).
   # - Qt: runtimes have no qtengine, so use KDE's platform theme, which reads
   #   kdeglobals: Dux colors + the kdedefaults layer above.
-  xdg.dataFile."flatpak/overrides/global" = lib.mkIf t.material.enable {
-    source = (pkgs.formats.ini { }).generate "flatpak-global" {
-      Context.filesystems = lib.concatStringsSep ";" (
-        [
-          "xdg-config/gtk-3.0:ro"
-          "xdg-config/gtk-4.0:ro"
-          "xdg-config/kdeglobals:ro"
-          "xdg-config/kdedefaults:ro"
-          "xdg-data/themes:ro"
-        ]
-        # the themes' own paths (Kvantum, Quick Controls conf), without those already listed
-        ++ lib.filter (
-          p:
-          !(lib.elem p [
-            "xdg-config/gtk-3.0:ro"
-            "xdg-config/gtk-4.0:ro"
-            "xdg-config/kdeglobals:ro"
-            "xdg-data/themes:ro"
-          ])
-        ) config.programs.material-dms-themes.flatpak.override.Context.filesystems
-        ++ map (dir: "~/.icons/${dir}:ro") t.icons.dirs
-      );
-      Environment = config.programs.material-dms-themes.flatpak.override.Environment // {
-        QT_QPA_PLATFORMTHEME = "kde";
-        QT_QPA_PLATFORMTHEME_QT6 = "kde"; # host's qtengine value leaks in otherwise
-        XDG_CONFIG_DIRS = "/app/etc/xdg:/etc/xdg:${configHome}/kdedefaults";
-      };
+  xdg.dataFile."flatpak/overrides/global".source = (pkgs.formats.ini { }).generate "flatpak-global" {
+    Context.filesystems = lib.concatStringsSep ";" (
+      [
+        "xdg-config/gtk-3.0:ro"
+        "xdg-config/gtk-4.0:ro"
+        "xdg-config/kdeglobals:ro"
+        "xdg-config/kdedefaults:ro"
+        "xdg-data/themes:ro"
+      ]
+      ++ map (dir: "~/.icons/${dir}:ro") t.icons.dirs
+    );
+    Environment = {
+      QT_QPA_PLATFORMTHEME = "kde";
+      QT_QPA_PLATFORMTHEME_QT6 = "kde"; # host's qtengine value leaks in otherwise
+      XDG_CONFIG_DIRS = "/app/etc/xdg:/etc/xdg:${configHome}/kdedefaults";
     };
   };
 }

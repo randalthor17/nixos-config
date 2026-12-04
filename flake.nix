@@ -72,15 +72,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Qt platform theme (KDE color-scheme based), see modules/nixos/desktop.nix.
+    # Qt platform theme (KDE color-scheme based), see modules/nixos/theme.nix.
     qtengine = {
       url = "github:kossLAN/qtengine";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # GTK/Kvantum/Flatpak look in DMS's shapes, on its colors: home/theming.nix.
-    material-dms-themes = {
-      url = "github:randalthor17/material-dms-themes";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

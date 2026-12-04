@@ -31,10 +31,7 @@ let
     };
 in
 {
-  imports = [
-    inputs.qtengine.nixosModules.default
-    inputs.material-dms-themes.nixosModules.default
-  ];
+  imports = [ inputs.qtengine.nixosModules.default ];
 
   options.theme = {
     fonts = {
@@ -84,15 +81,8 @@ in
 
     qtStyle = mkOption {
       type = types.str;
-      default = if cfg.material.enable then "kvantum" else "Fusion";
-      defaultText = lib.literalExpression "if theme.material.enable then \"kvantum\" else \"Fusion\"";
+      default = "Fusion";
       description = "Qt widget style (host apps via qtengine, flatpak KDE apps via kdeglobals).";
-    };
-
-    material.enable = mkOption {
-      type = types.bool;
-      default = false;
-      description = "material-dms-themes: the DankMaterialShell look (Kvantum for Qt, GTK stylesheet, Flatpak override). Off removes all of it.";
     };
   };
 
@@ -105,9 +95,5 @@ in
     # Qt platform theme (Qt5 + Qt6): plugin + QT_QPA_PLATFORMTHEME=qtengine.
     # Its config is per user, seeded by home/theming.nix.
     programs.qtengine.enable = true;
-
-    # adw-gtk3 + Kvantum on the host; with Flatpak on, also their Flatpak extensions and a system-wide override
-    # (the per-user look is in home/theming.nix). Kvantum is what theme.qtStyle = "kvantum" loads through qtengine.
-    programs.material-dms-themes.enable = cfg.material.enable;
   };
 }

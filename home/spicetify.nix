@@ -74,7 +74,10 @@ in
     "spicetify/Themes/Sleek/user.css".source = sleekCss;
   }
   // lib.genAttrs' extensions (
-    e: lib.nameValuePair "spicetify/Extensions/${e}" { source = "${pkgs.spicetify-cli.src}/Extensions/${e}"; }
+    e:
+    lib.nameValuePair "spicetify/Extensions/${e}" {
+      source = "${pkgs.spicetify-cli.src}/Extensions/${e}";
+    }
   );
 
   # spicetify keeps its own state in config-xpui.ini, so it stays writable:

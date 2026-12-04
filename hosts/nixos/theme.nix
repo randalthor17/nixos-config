@@ -30,8 +30,5 @@
       package = pkgs.bibata-cursors;
       size = 24;
     };
-
-    # Qt style: qtengine's own (Fusion) unless material.enable, which makes it Kvantum
-    material.enable = false;
   };
 }
