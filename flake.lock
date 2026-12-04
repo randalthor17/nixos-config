@@ -329,7 +329,8 @@
         "nixpkgs": "nixpkgs_2",
         "pdisp": "pdisp",
         "qtengine": "qtengine",
-        "zen-browser": "zen-browser"
+        "zen-browser": "zen-browser",
+        "m3e": "m3e"
       }
     },
     "systems": {
@@ -367,6 +368,43 @@
       "original": {
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
+        "type": "github"
+      }
+    },
+    "m3e": {
+      "inputs": {
+        "mcu": "mcu",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796409421,
+        "narHash": "sha256-O0JnYb2NCD+Z7Mrt0pl+4lAmqEWJa6OqGjpMCDIOmZM=",
+        "owner": "randalthor17",
+        "repo": "material-dms-themes",
+        "rev": "1f317275b382c068866c3cd2525aa815f3c8dec1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "randalthor17",
+        "repo": "material-dms-themes",
+        "type": "github"
+      }
+    },
+    "mcu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796085487,
+        "narHash": "sha256-xn5+0T0QwGl5T/xztCsEYyNJhJS5pr7SXqNRpGuqRzc=",
+        "owner": "material-foundation",
+        "repo": "material-color-utilities",
+        "rev": "fac5217ed82f8e9674d4b23e590afd33862fcd2b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "material-foundation",
+        "repo": "material-color-utilities",
         "type": "github"
       }
     }

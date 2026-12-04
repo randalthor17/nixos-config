@@ -11,6 +11,12 @@
 
     lazyvim.url = "github:pfassina/lazyvim-nix";
 
+    # Material 3 Expressive themes (GTK 3/4, KDE schemes, Qt style), rendered by Dux's matugen via user templates.
+    m3e = {
+      url = "github:randalthor17/material-dms-themes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Zen browser (not in nixpkgs); home-manager module in home/zen.nix.
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
@@ -107,11 +113,13 @@
           ./hosts/nixos
           home-manager.nixosModules.home-manager
           nix-flatpak.nixosModules.nix-flatpak
+          inputs.m3e.nixosModules.default
           {
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
               extraSpecialArgs = { inherit inputs; };
+              sharedModules = [ inputs.m3e.homeManagerModules.default ];
               users."rand" = import ./home;
             };
           }

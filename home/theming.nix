@@ -14,7 +14,8 @@ let
   t = osConfig.theme;
   inherit (config.xdg) configHome dataHome;
 
-  duxColorScheme = "${dataHome}/color-schemes/DankMatugen.colors";
+  # M3E color scheme (rendered by matugen on every Dux theme change; follows light/dark).
+  duxColorScheme = config.programs.m3e-themes.colorScheme;
 
   # QFont::toString() (Qt6) for kdeglobals
   qfont = name: size: "${name},${toString size},-1,5,400,0,0,0,0,0,0,0,0,0,0,1";
@@ -35,6 +36,17 @@ let
     '';
 in
 {
+  programs.m3e-themes = {
+    enable = true;
+    # Qt style Flatpak extension, one per KDE runtime branch in use (qBittorrent 6.11, Ladybird 6.10), installed from the
+    # prebuilt local repo into the user installation on each switch (nix-flatpak can't pick between two branches of one ID).
+    # New runtime branch: build it in ~/git-repos/material-dms-themes (flatpak/build.sh BRANCH --repo flatpak/repo), add it here.
+    flatpak.extensions = [
+      "6.10"
+      "6.11"
+    ];
+  };
+
   # ---- Fonts ---------------------------------------------------------------
   # Packages are installed system-wide by modules/nixos/theme.nix.
   fonts.fontconfig = {
@@ -89,27 +101,28 @@ in
   # Also for the systemd user session: the dms service only treats qtengine as
   # active when it sees these, and `dms run` would otherwise set
   # QT_QPA_PLATFORMTHEME_QT6=gtk3 for every app launched from Dux.
+  # QT_QUICK_CONTROLS_CONF: Material-style QML apps get the M3 palette (other QML styles follow the Qt palette / m3e style).
   home.sessionVariables = {
     QT_QPA_PLATFORMTHEME = "qtengine";
     QT_QPA_PLATFORMTHEME_QT6 = "qtengine";
+    QT_QUICK_CONTROLS_CONF = config.programs.m3e-themes.qtQuickConf;
   };
   systemd.user.sessionVariables = {
     QT_QPA_PLATFORMTHEME = "qtengine";
     QT_QPA_PLATFORMTHEME_QT6 = "qtengine";
+    QT_QUICK_CONTROLS_CONF = config.programs.m3e-themes.qtQuickConf;
   };
 
-  # qtengine's config stays writable: Dux updates its color scheme and icon
-  # theme (Theme & Apps -> "Apply Qt colors", and on each theme change with
-  # the qtengine template on). So it's only seeded when missing; delete
-  # ~/.config/qtengine/config.json to re-seed after changing the theme.
+  # qtengine's config: with the M3E themes Dux's own Qt template must be off (Theme & Apps ->
+  # "Apply Qt colors" / qtengine template), so we own this file and rewrite it on every switch.
   home.activation.seedQtengineConfig = writeFile {
     target = "${configHome}/qtengine/config.json";
-    always = false;
+    always = true;
     source = (pkgs.formats.json { }).generate "qtengine-config.json" {
       theme = {
         colorScheme = duxColorScheme;
         iconTheme = t.icons.name;
-        style = t.qtStyle;
+        style = config.programs.m3e-themes.qtStyle;
         font = {
           family = t.fonts.sans.name;
           inherit (t.fonts) size;
@@ -153,7 +166,9 @@ in
           fixed = qfont t.fonts.mono.name t.fonts.size;
         };
         Icons.Theme = t.icons.name;
-        KDE.widgetStyle = t.qtStyle;
+        # m3e is a Flatpak extension (org.kde.KStyle.M3E//<runtime>, installed by programs.m3e-themes.flatpak.extensions above);
+        # runtimes without it fall back to their default style.
+        KDE.widgetStyle = config.programs.m3e-themes.qtStyle;
         WM.activeFont = sans;
       }
     );
@@ -173,12 +188,14 @@ in
         "xdg-config/kdedefaults:ro"
         "xdg-data/themes:ro"
       ]
+      ++ config.programs.m3e-themes.flatpak.filesystems
       ++ map (dir: "~/.icons/${dir}:ro") t.icons.dirs
     );
     Environment = {
       QT_QPA_PLATFORMTHEME = "kde";
       QT_QPA_PLATFORMTHEME_QT6 = "kde"; # host's qtengine value leaks in otherwise
       XDG_CONFIG_DIRS = "/app/etc/xdg:/etc/xdg:${configHome}/kdedefaults";
-    };
+    }
+    // config.programs.m3e-themes.flatpak.environment;
   };
 }

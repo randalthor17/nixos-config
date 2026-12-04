@@ -95,5 +95,8 @@ in
     # Qt platform theme (Qt5 + Qt6): plugin + QT_QPA_PLATFORMTHEME=qtengine.
     # Its config is per user, seeded by home/theming.nix.
     programs.qtengine.enable = true;
+
+    # Material 3 Expressive Qt style plugin (name "m3e", selected in home/theming.nix via qtengine).
+    programs.m3e-themes.enable = true;
   };
 }

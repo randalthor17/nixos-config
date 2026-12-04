@@ -76,17 +76,15 @@ in
     refresh
   ];
 
-  xdg.configFile = {
-    # Dux runs these user templates on every theme change.
-    "matugen/config.toml".source = (pkgs.formats.toml { }).generate "matugen-config.toml" {
-      config = { };
-      templates.spicetify = {
-        input_path = "${./spicetify-matugen.ini}";
-        output_path = colorIni;
-        post_hook = lib.getExe refresh;
-      };
-    };
+  # Dux runs these user templates on every theme change (matugen.templates: assembled into
+  # ~/.config/matugen/config.toml by the m3e module, together with the theme templates).
+  matugen.templates.spicetify = {
+    input_path = "${./spicetify-matugen.ini}";
+    output_path = colorIni;
+    post_hook = lib.getExe refresh;
+  };
 
+  xdg.configFile = {
     # Read-only theme/extension files; color.ini is written by matugen.
     "spicetify/Themes/Sleek/user.css".source = sleekCss;
   }
