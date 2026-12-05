@@ -55,13 +55,34 @@ let
   # Apply theme/extensions to Spotify (-n: don't restart it; it picks up
   # the change on its next reload). A Spotify update restores its stock files,
   # which plain `apply` refuses; then take a fresh backup and apply.
+  # A full `apply` re-patches Spotify (~10 s); `refresh` only rewrites the theme's
+  # colors/CSS (~0.2 s). Dux runs this hook on every theme generation, including
+  # each login, so apply only when needed: Spotify is stock (first run, or a
+  # Spotify update restored xpui.spa), or the extensions/apps/theme set changed
+  # (stamp from Nix below). Otherwise refresh.
+  appliedStamp = "${config.xdg.stateHome}/spicetify-applied";
+  setup = builtins.hashString "sha256" (
+    builtins.toJSON {
+      inherit extensions customApps;
+      css = sleekCss;
+    }
+  );
   refresh = pkgs.writeShellApplication {
     name = "spicetify-refresh";
     runtimeInputs = [ pkgs.spicetify-cli ];
     text = ''
       # Not installed yet, never started, or no Dux colors rendered yet.
       [ -d "${spotifyPath}" ] && [ -f "${prefsPath}" ] && [ -f "${colorIni}" ] || exit 0
-      spicetify -q apply -n || spicetify -q backup apply -n
+      if [ -e "${spotifyPath}/Apps/xpui.spa" ]; then
+        spicetify -q backup apply -n
+      elif [ "$(cat "${appliedStamp}" 2>/dev/null)" != "${setup}" ]; then
+        spicetify -q apply -n || spicetify -q backup apply -n
+      else
+        spicetify -q refresh -n
+        exit 0
+      fi
+      mkdir -p "$(dirname "${appliedStamp}")"
+      echo "${setup}" >"${appliedStamp}"
     '';
   };
 in
