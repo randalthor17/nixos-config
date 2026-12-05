@@ -13,5 +13,6 @@
     ./theme.nix
     ./users.nix
     ./virtualization.nix
+    ./nix-ld.nix
   ];
 }
