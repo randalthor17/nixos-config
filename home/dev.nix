@@ -27,6 +27,10 @@
     };
   };
 
+  # Claude Code (pkgs.claude-code). No settings here, so ~/.claude/settings.json
+  # stays Claude Code's own (it edits it itself: permissions, plugins, ...).
+  programs.claude-code.enable = true;
+
   # Per-project toolchains: a flake devShell + `.envrc` with `use flake`, loaded
   # on cd. nix-direnv caches the shell and keeps it from being GC'd.
   # New C/C++ project: `nix flake init -t ~/nixos-config#c && direnv allow`.
