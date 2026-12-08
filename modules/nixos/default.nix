@@ -14,5 +14,6 @@
     ./users.nix
     ./virtualization.nix
     ./nix-ld.nix
+    ./performance.nix
   ];
 }
