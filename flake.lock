@@ -232,11 +232,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796459224,
-        "narHash": "sha256-4wCNpGUY+0rwYQWNo3ad35Vq7HUpoKvS+g2h2c2Sx4w=",
+        "lastModified": 1796732332,
+        "narHash": "sha256-T8yOgIAiEr/8aWJ492Q3z7kqSPyQLspWBKxm9CvJ7Jg=",
         "owner": "randalthor17",
         "repo": "material-dms-themes",
-        "rev": "deda9eb4e7482a61126b4b9a00078ed923e6e1d0",
+        "rev": "500150dcd799447e1cf61fec611cf672f91019dd",
         "type": "github"
       },
       "original": {

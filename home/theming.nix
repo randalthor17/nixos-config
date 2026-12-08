@@ -41,6 +41,8 @@ in
     # Qt style Flatpak extension, one per KDE runtime branch in use (qBittorrent 6.11, Ladybird 6.10), installed from the
     # prebuilt local repo into the user installation on each switch (nix-flatpak can't pick between two branches of one ID).
     # New runtime branch: build it in ~/git-repos/material-dms-themes (flatpak/build.sh BRANCH --repo flatpak/repo), add it here.
+    # GTK 3 Flatpak apps: per-app GTK_THEME=M3E override (sandboxes cannot read settings.ini and get no gtk-theme from the portal).
+    flatpak.gtk3Apps = [ "org.jp_minerals.VESTA" ];
     flatpak.extensions = [
       "6.10"
       "6.11"
