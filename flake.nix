@@ -11,6 +11,12 @@
 
     lazyvim.url = "github:pfassina/lazyvim-nix";
 
+    # Secure Boot: signed systemd-boot + kernels/initrds, see modules/nixos/boot.nix.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Material 3 Expressive themes (GTK 3/4, KDE schemes, Qt style), rendered by Dux's matugen via user templates.
     m3e = {
       url = "github:randalthor17/material-dms-themes";
