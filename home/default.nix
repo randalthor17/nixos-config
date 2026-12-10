@@ -16,6 +16,7 @@
     ./neovim.nix
     ./zed.nix
     ./matlab
+    ./discord-phoenix.nix
   ];
 
   home.username = "rand";
