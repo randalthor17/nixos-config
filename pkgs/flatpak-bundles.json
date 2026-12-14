@@ -9,8 +9,8 @@
   "ai.storyteller.artcraft-launcher": {
     "repo": "storytold/craft-launcher",
     "asset": "-linux-x86_64.flatpak",
-    "version": "v0.20.9",
-    "url": "https://github.com/storytold/craft-launcher/releases/download/v0.20.9/artcraft-launcher-0.20.9-linux-x86_64.flatpak",
-    "sha256": "ecdce45959386f7a4ce06db5e99078b6eead97514778827c1a2a69b3098abd5f"
+    "version": "v0.21.0",
+    "url": "https://github.com/storytold/craft-launcher/releases/download/v0.21.0/artcraft-launcher-0.21.0-linux-x86_64.flatpak",
+    "sha256": "b82be5f20bdd7ffe916919e2dd378b6eb2c70a142b450fd45f1cc646ac436057"
   }
 }
