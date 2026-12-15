@@ -32,8 +32,8 @@
   hardware.hid-hwre.enable = true;
 
   # ValueTop Tempest DF6 case display (CPU/GPU temp + cooler RPM). Also loads
-  # it87 for the IT8689E fan tachometer. Desktop only: leave this module out of
-  # a laptop's imports so it is never built or loaded there.
+  # the kernel's it87 for the IT8689E fan tachometer. Desktop only: leave this
+  # module out of a laptop's imports so it is never built or loaded there.
   hardware.valuetop-display.enable = true;
 
   # The USB mouse dongle (wake-enabled) fires a PME wake if suspend starts while

@@ -203,11 +203,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796720224,
-        "narHash": "sha256-ebQje/EKkUUjv/bkNq96xLF2FhnHyU0zz/3SyIaM52Y=",
+        "lastModified": 1796973460,
+        "narHash": "sha256-dFKiX6OwL+iehDMnVqPoy0u9gPGJXBLNSDVnvXIqjaI=",
         "owner": "randalthor17",
         "repo": "hw-re-upower-kernel-module",
-        "rev": "75d365645c4180ae2f0fec2827d7afc9943a6f48",
+        "rev": "ae61396a7efd610d5da5da9ed6e0275e3fa20a40",
         "type": "github"
       },
       "original": {
