@@ -57,6 +57,9 @@
 
       input = {
         keyboard.xkb.layout = "us";
+        # Focus the window under the cursor. max-scroll-amount 0%: hovering a
+        # partly off-screen column focuses it without scrolling the view to it.
+        focus-follows-mouse._props.max-scroll-amount = "0%";
         touchpad = {
           tap = { };
           natural-scroll = { };
