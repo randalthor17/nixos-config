@@ -66,6 +66,10 @@
       url = "github:alamin147/wallarchyDms";
       flake = false;
     };
+    dux-plugin-wallwidgy = {
+      url = "github:randalthor17/wallwidgy-dms";
+      flake = false;
+    };
 
     # Declarative flatpaks (qBittorrent), see modules/nixos/services.nix.
     nix-flatpak.url = "github:gmodena/nix-flatpak";

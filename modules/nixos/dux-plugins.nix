@@ -24,6 +24,7 @@ let
     fcitx5Indicator = inputs.dux-plugin-fcitx5-indicator;
     quickCapture = "${inputs.dux-plugin-hthienloc}/quickCapture";
     wallarchyDms = inputs.dux-plugin-wallarchy;
+    wallwidgy = inputs.dux-plugin-wallwidgy; # wallwidgy.com browser (own plugin); WebP via qtimageformats
     # Reads its config from a hardcoded ~/.config/DankMaterialShell path,
     # which Dux links to its own dir, so the config folder would sit among the
     # plugins. Point it at /etc/dms/nix-monitor.json (below) instead.

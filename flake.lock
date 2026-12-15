@@ -445,7 +445,8 @@
         "nixpkgs": "nixpkgs_2",
         "pdisp": "pdisp",
         "qtengine": "qtengine",
-        "zen-browser": "zen-browser"
+        "zen-browser": "zen-browser",
+        "dux-plugin-wallwidgy": "dux-plugin-wallwidgy"
       }
     },
     "rust-overlay": {
@@ -504,6 +505,22 @@
       "original": {
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
+        "type": "github"
+      }
+    },
+    "dux-plugin-wallwidgy": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796910154,
+        "narHash": "sha256-O+UShmIVJgNldfLidoBh7eTCOcQDrOTeqd0IVFzIux0=",
+        "owner": "randalthor17",
+        "repo": "wallwidgy-dms",
+        "rev": "5aa5159c4490f08f4f8888fce0f162acaf73701e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "randalthor17",
+        "repo": "wallwidgy-dms",
         "type": "github"
       }
     }
