@@ -13,7 +13,9 @@
         name = "GoogleSansCode Nerd Font";
         package = pkgs.nerd-fonts.googlesanscode;
       };
-      size = 12;
+      # 11pt = 14.7px, the closest whole point size (qtengine takes no fractions) to
+      # Dux Shell's own 14px text; 12pt (16px) made GTK/Qt apps look oversized.
+      size = 11;
     };
 
     icons = {
