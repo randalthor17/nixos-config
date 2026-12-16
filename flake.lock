@@ -34,11 +34,11 @@
     "dux-plugin-device-batteries": {
       "flake": false,
       "locked": {
-        "lastModified": 1793700905,
-        "narHash": "sha256-5YvrBcDiFcO/6RtESRdk5qN+VbXSF389RsAf3w71dQY=",
+        "lastModified": 1797426174,
+        "narHash": "sha256-oCt7eY54xG+fDaiKpl2zrRakBYscxnZN070LDwh+/oY=",
         "owner": "joshii-h",
         "repo": "dms-device-batteries",
-        "rev": "0c5110eaecff56255b36a38bb6f1fb568cd66f14",
+        "rev": "6c32c83049f227ca171cfc895d7268f469a0f61c",
         "type": "github"
       },
       "original": {
