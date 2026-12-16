@@ -82,11 +82,11 @@
     "dux-plugin-hthienloc": {
       "flake": false,
       "locked": {
-        "lastModified": 1797274943,
-        "narHash": "sha256-0lTggtZ7xM9ceBXMD3V7ybIAA81ZFIRkDNFMednmHnU=",
+        "lastModified": 1797320643,
+        "narHash": "sha256-BACRTekgfppj6R4rrGz2rdV/mK+0Y0psINSf1WpzaBA=",
         "owner": "hthienloc",
         "repo": "dms-plugins",
-        "rev": "a592f689f53844134db373d077972fa5f76a3356",
+        "rev": "aa909d79ad0dfe70c39a02d836aa96b32e483abc",
         "type": "github"
       },
       "original": {
@@ -113,11 +113,11 @@
     "dux-plugin-official": {
       "flake": false,
       "locked": {
-        "lastModified": 1797171691,
-        "narHash": "sha256-LDcsAZH2/n49Igv5S8BayaTJxdbOB65W3621RHmzyAY=",
+        "lastModified": 1797354871,
+        "narHash": "sha256-oFiBNm7irEJstiCLFCQB8CYGNp+sHGpnECE82i02jNY=",
         "owner": "duxlabs-dev",
         "repo": "dux-plugins",
-        "rev": "12097b6b8ba28807c163aee7443f4de87ea57eff",
+        "rev": "4a7947c7b9633ae5c3875bf16f02914c3fceecf4",
         "type": "github"
       },
       "original": {
