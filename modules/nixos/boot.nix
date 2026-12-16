@@ -52,8 +52,11 @@
   # Text consoles (tty2+, Ctrl+Alt+F2..) through kmscon instead of the kernel VT:
   # proper Unicode and TrueType fonts (the theme's monospace font), same keyboard
   # layout as the desktop. tty1 stays the greeter's (greetd).
+  # Disabled: kmscon holds DRM master on its VT and runs the shell in a pty, so a
+  # compositor can't be started from it (no `niri-session` from a TTY as a
+  # fallback if the greeter breaks). The kernel VT + getty is used instead.
   services.kmscon = {
-    enable = true;
+    enable = false;
     useXkbConfig = true;
     config = {
       # Software rendering. The GPU text renderer (gltex) packs glyphs edge to
