@@ -10,6 +10,7 @@
     ./niri.nix
     ./apps.nix
     ./zen.nix
+    ./helium.nix
     ./spicetify.nix
     ./kdeconnect.nix
     ./dev.nix

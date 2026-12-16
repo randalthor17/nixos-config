@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
   programs.kitty = {
@@ -20,11 +20,6 @@
   #     installation_mode = "normal_installed";
   #   };
   # };
-
-  # Helium: Chromium-based browser (flake input). Flags / Chrome policies:
-  # programs.helium.{flags,policies}.
-  imports = [ inputs.helium.homeModules.default ];
-  programs.helium.enable = true;
 
   programs.zathura.enable = true; # PDFs
   programs.mpv.enable = true;

@@ -18,14 +18,13 @@ let
   t = osConfig.theme;
   prefsFile = "$HOME/.config/net.imput.helium/Default/Preferences";
 
-  # Chromium sizes in CSS px: 12pt UI -> 16px (Chromium's own default), and
-  # monospace at Chromium's 13/16 ratio.
-  fontSize = t.fonts.size * 4 / 3;
+  # Web page sizes stay at Chromium's defaults (16px, monospace 13px): pages
+  # are designed for them, unlike the desktop UI size in theme.fonts.size.
   prefs = {
     extensions.theme.system_theme = 1; # "GTK" theme: follow GTK colors
     webkit.webprefs = {
-      default_font_size = fontSize;
-      default_fixed_font_size = fontSize * 13 / 16;
+      default_font_size = 16;
+      default_fixed_font_size = 13;
       fonts = {
         # Zyyy = "common" script, i.e. the default for all text
         standard.Zyyy = t.fonts.sans.name;
