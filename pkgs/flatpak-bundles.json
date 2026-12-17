@@ -2,9 +2,9 @@
   "io.github.atkcontrol.AtkControl": {
     "repo": "NasirA1991/atk-control",
     "asset": "-x86_64.flatpak",
-    "version": "v0.9.19",
-    "url": "https://github.com/NasirA1991/atk-control/releases/download/v0.9.19/atk-control-0.9.19-x86_64.flatpak",
-    "sha256": "2084e30046c97cb267702c179d9c70e6b4e25fcdf177d1015b78ae41ea4f2d82"
+    "version": "v0.9.21",
+    "url": "https://github.com/NasirA1991/atk-control/releases/download/v0.9.21/atk-control-0.9.21-x86_64.flatpak",
+    "sha256": "1fe98c2c5928df3b1ead9715e09dfa5a869576792c226702be78f7670bf2caaf"
   },
   "ai.storyteller.artcraft-launcher": {
     "repo": "storytold/craft-launcher",
