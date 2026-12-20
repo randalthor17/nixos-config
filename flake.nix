@@ -23,16 +23,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Zen browser (not in nixpkgs); home-manager module in home/zen.nix.
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        home-manager.follows = "home-manager";
-      };
-    };
+    # Zen browser, disabled for now (Helium is the default; home/helium.nix).
+    # To restore: uncomment this and ./zen.nix in home/default.nix, then `nix flake lock`.
+    # # Zen browser (not in nixpkgs); home-manager module in home/zen.nix.
+    # zen-browser = {
+    #   url = "github:0xc000022070/zen-browser-flake";
+    #   inputs = {
+    #     nixpkgs.follows = "nixpkgs";
+    #     home-manager.follows = "home-manager";
+    #   };
+    # };
 
-    # Helium browser (Chromium-based, not in nixpkgs), see home/apps.nix.
+    # Helium browser (Chromium-based, not in nixpkgs), see home/helium.nix.
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -9,7 +9,7 @@
     ./input.nix
     ./niri.nix
     ./apps.nix
-    ./zen.nix
+    # ./zen.nix # disabled for now, see flake.nix
     ./helium.nix
     ./spicetify.nix
     ./kdeconnect.nix
