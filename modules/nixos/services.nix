@@ -2,6 +2,9 @@
 
 {
   networking.networkmanager.enable = true;
+  # Nothing waits for the network at boot, so don't block on it.
+  systemd.services.NetworkManager-wait-online.enable = false;
+  networking.modemmanager.enable = false; # no WWAN modem
 
   # NetworkManager "shared" connections (hotspot / internet sharing) run their own dnsmasq, but the NixOS firewall drops
   # DHCP and DNS from the clients. Fedora's firewalld has an "nm-shared" zone for this; here a dispatcher script opens
