@@ -1,0 +1,54 @@
+name: Dux on nixos-unstable yet?
+
+# Daily: modules/nixos/dux.nix takes the Dux packages from nixos-unstable-small (input
+# nixpkgs-dux). Once nixos-unstable has every one of them at the same or a newer version,
+# open an issue saying the workaround can go (drop that module, the input and its import).
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Compare versions
+        id: cmp
+        run: |
+          rev=$(jq -r '.nodes["nixpkgs-dux"].locked.rev' flake.lock)
+          # the same list as the overlay in modules/nixos/dux.nix
+          pkgs=$(sed -n '/inherit (dux)/,/;/p' modules/nixos/dux.nix | grep -oE 'dux-[a-z-]+')
+          ready=true
+          report=""
+          for p in $pkgs; do
+            have=$(nix eval --raw "github:nixos/nixpkgs/$rev#$p.version")
+            # empty: the package is not in nixos-unstable at all yet
+            got=$(nix eval --raw "github:nixos/nixpkgs/nixos-unstable#$p.version" 2>/dev/null || true)
+            if [ -z "$got" ] || [ "$(nix-instantiate --eval --expr "builtins.compareVersions \"$got\" \"$have\"")" -lt 0 ]; then
+              ready=false
+            fi
+            report+="- $p: nixos-unstable ${got:-missing}, nixpkgs-dux $have"$'\n'
+          done
+          echo "$report"
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+          { echo "report<<EOF"; echo "$report"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue
+        if: steps.cmp.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ steps.cmp.outputs.report }}
+        run: |
+          title="nixos-unstable has caught up: drop nixpkgs-dux"
+          [ -n "$(gh issue list --state open --search "$title in:title" --json number --jq '.[]')" ] && exit 0
+          gh issue create --title "$title" --body "$(printf '%s\n\n%s\n' \
+            'Every Dux package is on nixos-unstable at the same or a newer version. Remove modules/nixos/dux.nix, its import in modules/nixos/default.nix and the nixpkgs-dux input in flake.nix, then `nix flake lock`.' \
+            "$REPORT")"
