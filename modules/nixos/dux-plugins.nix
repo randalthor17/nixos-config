@@ -70,7 +70,7 @@ in
           "-c"
           "ionice -c3 du -sh /nix/store 2>/dev/null | cut -f1"
         ];
-        updateInterval = 900;
+        updateInterval = 1800;
         nixpkgsChannel = "nixos-unstable";
       };
     };
