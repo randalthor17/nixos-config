@@ -22,5 +22,5 @@
 
   home.username = "rand";
   home.homeDirectory = "/home/rand";
-  home.stateVersion = "26.05"; # match system.stateVersion
+  home.stateVersion = "26.11"; # match system.stateVersion
 }

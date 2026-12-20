@@ -30,5 +30,5 @@
   ];
 
   # Keep the original value from your install; don't bump it.
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
