@@ -36,8 +36,8 @@
       settings.editor = false;
     };
     loader.efi.canTouchEfiVariables = true;
-    # Boot straight into the default entry. Menu (older generations): hold Space while booting.
-    loader.timeout = 0;
+    # Menu (older generations) shows for 2 s; press a key to stop the countdown.
+    loader.timeout = 2;
 
     kernelParams = [
       "quiet"
