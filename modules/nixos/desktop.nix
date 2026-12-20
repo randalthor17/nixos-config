@@ -11,6 +11,7 @@
   environment.systemPackages = with pkgs; [
     xwayland-satellite
     dux-gop
+    khal # Dux calendar widget runs `khal`
     # Base GTK3 theme for Dux colors (Settings > Theme & Apps > Apply GTK
     # colors copies it to ~/.local/share/themes and patches it).
     adw-gtk3
