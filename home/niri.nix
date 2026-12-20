@@ -51,6 +51,9 @@
       output = {
         _args = [ "DP-1" ];
         mode = "1920x1080@99.999";
+        # VRR only while a window with the variable-refresh-rate rule is on
+        # screen (see the window rules below), not for the whole desktop.
+        variable-refresh-rate._props.on-demand = true;
       };
 
       # blur = {
@@ -72,7 +75,7 @@
       };
 
       layout = {
-        gaps = 12;
+        gaps = 20;
         default-column-width.proportion = 0.5;
         preset-column-widths._children = [
           { proportion = 0.33333; }
@@ -157,6 +160,26 @@
           window-rule = {
             geometry-corner-radius = 20;
             clip-to-geometry = true;
+          };
+        }
+        # VRR (on-demand, see output): video plays at its own frame rate.
+        {
+          window-rule = {
+            match._props.app-id = "^mpv$";
+            variable-refresh-rate = true;
+          };
+        }
+        # VRR for YouTube in Helium (window title "<tab> - YouTube - Helium"), while
+        # that tab is the active one, fullscreen or not. Once niri is newer than
+        # 26.04, replace with `variable-refresh-rate = "fullscreen-only";` on an
+        # app-id match (niri 83193223: on-demand VRR only while fullscreen).
+        {
+          window-rule = {
+            match._props = {
+              app-id = "^helium$";
+              title = " - YouTube - Helium$";
+            };
+            variable-refresh-rate = true;
           };
         }
         # Allow Niri to blur behind transparent Kitty windows
