@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 
 {
   # An Android phone or tablet as a second monitor (github:randalthor17/pdisp): the evdi kernel module with one
@@ -9,6 +9,9 @@
   services.pdisp = {
     enable = true;
     openFirewall = true; # TCP+UDP 47110 for Wi-Fi, and UDP 5353 so the app finds this PC (mDNS); a USB cable needs no port
-    evdiDevices = 2; # the second virtual display is for the tests (tests/niri-session.sh), so they never touch the one a tablet is using
+    evdiDevices = 1;
   };
+
+  # The daemon (pdispd) starts with the session; the tray app only when launched by hand (pdisp gui).
+  systemd.user.services.pdisp-gui.wantedBy = lib.mkForce [ ];
 }
