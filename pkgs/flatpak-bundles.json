@@ -1,5 +1,6 @@
 {
   "io.github.atkcontrol.AtkControl": {
+    "install": false,
     "repo": "NasirA1991/atk-control",
     "asset": "-x86_64.flatpak",
     "version": "v0.10.0",

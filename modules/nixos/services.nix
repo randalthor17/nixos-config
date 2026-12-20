@@ -48,13 +48,14 @@
     # (.github/workflows/bump-flatpaks.yml) bumps them daily, or run
     # pkgs/bump-flatpak-bundles.sh. A new sha256 makes nix-flatpak reinstall the
     # app on rebuild (data in ~/.var/app is kept). To add one: an entry with
-    # repo + asset suffix, then run the script.
+    # repo + asset suffix, then run the script. "install": false keeps an entry
+    # tracked and bumped without installing it.
     # ATK Control's hidraw access: udev rules in hosts/nixos/default.nix.
     ++ lib.mapAttrsToList (appId: b: {
       inherit appId;
       inherit (b) sha256;
       bundle = "${pkgs.fetchurl { inherit (b) url sha256; }}";
-    }) (lib.importJSON ../../pkgs/flatpak-bundles.json);
+    }) (lib.filterAttrs (_: b: b.install or true) (lib.importJSON ../../pkgs/flatpak-bundles.json));
     # Flathub apps + every runtime (incl. the bundles' runtimes): weekly, and on
     # each rebuild. Bundles: pkgs/flatpak-bundles.json. VESTA: flats remote above.
     update.auto = {
