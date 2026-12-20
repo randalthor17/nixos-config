@@ -13,6 +13,7 @@
     ./theme.nix
     ./users.nix
     ./virtualization.nix
+    ./waydroid.nix
     ./nix-ld.nix
     ./performance.nix
   ];
