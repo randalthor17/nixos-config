@@ -1,4 +1,9 @@
-{ osConfig, inputs, ... }:
+{
+  osConfig,
+  inputs,
+  pkgs,
+  ...
+}:
 
 {
   # Touch and pen of the pdisp monitor go to that monitor only (adds input.touch and input.tablet below).
@@ -96,7 +101,9 @@
 
         # Apps
         "Mod+Return".spawn = "kitty";
-        "Mod+B".spawn = "zen-beta";
+        # Whatever the default browser is (mimeapps.list, set in home/helium.nix)
+        "Mod+B".spawn-sh =
+          ''${pkgs.gtk3}/bin/gtk-launch "$(${pkgs.xdg-utils}/bin/xdg-mime query default x-scheme-handler/https)"'';
         "Mod+E".spawn = [
           "dfiles"
           "open"
