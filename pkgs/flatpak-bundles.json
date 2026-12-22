@@ -3,9 +3,9 @@
     "install": false,
     "repo": "NasirA1991/atk-control",
     "asset": "-x86_64.flatpak",
-    "version": "v0.10.0",
-    "url": "https://github.com/NasirA1991/atk-control/releases/download/v0.10.0/atk-control-0.10.0-x86_64.flatpak",
-    "sha256": "1dc7f1267b8881ae493562dafa7aa6fbf76287d78643d5d4ac4640a6d19d381e"
+    "version": "v0.10.2",
+    "url": "https://github.com/NasirA1991/atk-control/releases/download/v0.10.2/atk-control-0.10.2-x86_64.flatpak",
+    "sha256": "04d4284e96f8a1e802216bc515757f9ee2b50c41a72ef7e304ac11a80031031d"
   },
   "ai.storyteller.artcraft-launcher": {
     "repo": "storytold/craft-launcher",
