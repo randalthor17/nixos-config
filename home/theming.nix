@@ -78,17 +78,21 @@ in
   };
 
   # ---- GTK -----------------------------------------------------------------
-  # HM owns settings.ini + dconf (icons, cursor, font). gtk.theme stays unset:
+  # HM owns settings.ini + dconf (cursor, font). gtk.theme stays unset:
   # Dux switches adw-gtk3 / adw-gtk3-dark itself and owns gtk.css.
-  # Keep Dux's icon theme setting on "System Default".
+  # gtk.iconTheme stays unset too: Dux's icon theme setting is "dux-icons" (generated
+  # theme, renamed on every rebuild), and an icon theme written here on each boot's
+  # activation makes Dux report "changed outside of DMS" and fall back to System Default.
   gtk = {
     enable = true;
-    iconTheme = { inherit (t.icons) name package; };
     font = {
       inherit (t.fonts.sans) name;
       inherit (t.fonts) size;
     };
   };
+
+  # Papirus stays installed: Dux Icons takes app glyphs from it (Themed / Monochrome styles).
+  home.packages = [ t.icons.package ];
 
   # Icon theme in ~/.icons as well: flatpak apps can see it there (the store
   # can't be exposed). Each dir is exposed individually (flatpak override below).
@@ -140,6 +144,21 @@ in
       };
     };
   };
+
+  # Dux sets the icon theme (dconf) after the seed above rewrote the file: carry it over to qtengine.
+  home.activation.qtengineDuxIcons = lib.hm.dag.entryAfter [ "seedQtengineConfig" ] ''
+    icons="$(${pkgs.dconf}/bin/dconf read /org/gnome/desktop/interface/icon-theme 2>/dev/null | tr -d "'")"
+    cfg="${configHome}/qtengine/config.json"
+    case "$icons" in
+      dux-icons*)
+        if [ -f "$cfg" ]; then
+          tmp="$(mktemp)"
+          ${pkgs.jq}/bin/jq --arg i "$icons" '.theme.iconTheme = $i' "$cfg" >"$tmp" && run install -m 644 "$tmp" "$cfg"
+          rm -f "$tmp"
+        fi
+        ;;
+    esac
+  '';
 
   # ---- KDE / kdeglobals ----------------------------------------------------
   # KDE frameworks read colors from kdeglobals: point it at Dux's scheme.

@@ -12,6 +12,8 @@
     xwayland-satellite
     dux-gop
     khal # Dux calendar widget runs `khal`
+    # Generator for Dux's "Dux Icons" icon theme (Dux runs it when it is on PATH).
+    (callPackage ../../pkgs/dux-icons.nix { })
     # Base GTK3 theme for Dux colors (Settings > Theme & Apps > Apply GTK
     # colors copies it to ~/.local/share/themes and patches it).
     adw-gtk3
