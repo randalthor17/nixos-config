@@ -3,15 +3,15 @@
     "install": false,
     "repo": "NasirA1991/atk-control",
     "asset": "-x86_64.flatpak",
-    "version": "v0.10.2",
-    "url": "https://github.com/NasirA1991/atk-control/releases/download/v0.10.2/atk-control-0.10.2-x86_64.flatpak",
-    "sha256": "04d4284e96f8a1e802216bc515757f9ee2b50c41a72ef7e304ac11a80031031d"
+    "version": "v0.10.4",
+    "url": "https://github.com/NasirA1991/atk-control/releases/download/v0.10.4/atk-control-0.10.4-x86_64.flatpak",
+    "sha256": "6191972d691e86e6ee218d8802fba8644a7958ca60d70f9be7da4f506092592b"
   },
   "ai.storyteller.artcraft-launcher": {
     "repo": "storytold/craft-launcher",
     "asset": "-linux-x86_64.flatpak",
-    "version": "v0.21.2",
-    "url": "https://github.com/storytold/craft-launcher/releases/download/v0.21.2/artcraft-launcher-0.21.2-linux-x86_64.flatpak",
-    "sha256": "9e275e1380440ea8f2ffd217a1e2b7b8214c45045d62fb2d147f4520a15bb645"
+    "version": "v0.21.3",
+    "url": "https://github.com/storytold/craft-launcher/releases/download/v0.21.3/artcraft-launcher-0.21.3-linux-x86_64.flatpak",
+    "sha256": "43843032518ff12824bd4425291c4bb7e526a0f9a96390cebacc182fc2ccd93b"
   }
 }
