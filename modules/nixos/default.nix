@@ -6,7 +6,6 @@
     ./boot.nix
     ./hardware.nix
     ./services.nix
-    ./pdisp.nix
     ./desktop.nix
     ./dux-plugins.nix
     ./fonts.nix

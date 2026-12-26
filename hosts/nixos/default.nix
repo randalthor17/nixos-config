@@ -9,6 +9,7 @@
     ./hardware.nix # case display, hoco BT dongle, suspend delay
     ./flatpaks.nix
     ../../modules/nixos/virtualization.nix
+    ../../modules/nixos/pdisp.nix
     ../../modules/nixos/waydroid.nix
   ];
 
