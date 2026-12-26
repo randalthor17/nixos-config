@@ -8,6 +8,7 @@
     ./theming.nix
     ./input.nix
     ./niri.nix
+    ./dux-settings.nix # keys merged into ~/.config/dms/settings.json
     ./apps.nix
     # ./zen.nix # disabled for now, see flake.nix
     ./helium.nix

@@ -1,0 +1,119 @@
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+
+# ThinkPad X1 Carbon 7th Gen (20QES4MT00): i5-8265U, UHD 620, 16 GB, 14" 1920x1080.
+# Disk: 4 GiB ESP + 128 GiB ext4 root on the NVMe; the rest of the drive is left unpartitioned.
+# Shares modules/nixos and home/ with the desktop, minus waydroid, libvirt and the declared flatpaks.
+{
+  imports = [
+    ./hardware-configuration.nix
+    # throttled (fixes the Whiskey Lake power-limit throttling), intel CPU, SSD trim, trackpoint, laptop defaults
+    inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x1-7th-gen
+    ../../modules/nixos
+    ../nixos/theme.nix # same fonts, icons, cursor, Qt style as the desktop
+  ];
+
+  networking.hostName = "x1"; # must match the flake attribute
+  time.timeZone = "Asia/Dhaka";
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  # ---- Firmware / CPU / GPU ----------------------------------------------------
+  # Redistributable firmware: Wi-Fi/BT (iwlwifi 9560), SOF DSP firmware and topology for the
+  # Cannon Point audio with its digital mic array, i915 GuC/HuC; also enables the intel microcode.
+  hardware.enableRedistributableFirmware = true;
+  # VA-API video decode/encode on the UHD 620 (iHD driver).
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+  environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
+  # No thermald: it exits on this model ("dytc_lapmode present: Thermald can't run on this platform"); the
+  # firmware's DYTC thermal modes do that job, switched by TLP (tlp-pd) through platform_profile.
+
+  # ---- Power -------------------------------------------------------------------
+  # TLP instead of power-profiles-daemon (the desktop's): USB/PCIe/SATA runtime power management, Wi-Fi power
+  # saving on battery, separate AC/battery settings and the ThinkPad charge thresholds.
+  # tlp-pd serves the power-profiles-daemon D-Bus API, so Dux's power profile switcher keeps working.
+  services.tlp = {
+    enable = true;
+    pd.enable = true;
+    settings = {
+      # Battery wear: start charging below 75 %, stop at 80 %. Full charge once: `sudo tlp fullcharge`.
+      START_CHARGE_THRESH_BAT0 = 75;
+      STOP_CHARGE_THRESH_BAT0 = 80;
+    };
+  };
+
+  # ---- Laptop peripherals ------------------------------------------------------
+  services.fprintd.enable = true; # Synaptics 06cb:00bd; enroll with `fprintd-enroll`
+
+  # Face unlock: Howdy on the IR camera (/dev/video2, 640x360 greyscale). Enroll with `sudo howdy add`.
+  # Howdy can be fooled (see the services.howdy docs): it is a convenience, the password still works everywhere.
+  # Login through the greeter with face/fingerprint leaves gnome-keyring locked (it needs the password).
+  services.howdy = {
+    enable = true;
+    control = "sufficient";
+  };
+  # polkit's auth helper runs sandboxed (DevicePolicy=closed, only USB devices allowed for fprintd), so Howdy
+  # can't open the IR camera there and polkit auth fails. Allow video4linux devices too.
+  systemd.services."polkit-agent-helper@".serviceConfig.DeviceAllow = [ "char-video4linux rw" ];
+  # No gnome-keyring here (not needed): logging in with face or fingerprint can't unlock it (it needs the
+  # password), so it prompted after every login. Apps fall back without a Secret Service (Chromium-based ones
+  # use their "basic" store); GNOME Online Accounts can't store logins.
+  services.gnome.gnome-keyring.enable = lib.mkForce false;
+  # IR LEDs: off by default on many ThinkPads. One-time, with the lid open: `sudo linux-enable-ir-emitter configure`.
+  services.linux-enable-ir-emitter.enable = true;
+  # Face first (4 s timeout), then fingerprint (waits for a touch), then password. Howdy defaults to after fprintd.
+  security.pam.services =
+    lib.genAttrs
+      [
+        "sudo"
+        "polkit-1"
+        "login"
+        "su"
+        "systemd-run0"
+        "dms-greeter"
+      ]
+      (_: {
+        rules.auth.howdy.order = 11350;
+      });
+  services.hardware.bolt.enable = true; # Thunderbolt 3 device authorization (boltctl)
+  services.fwupd.enable = true; # BIOS, EC, Thunderbolt and fingerprint firmware from LVFS
+
+  # ---- Swap / hibernation ------------------------------------------------------
+  # zram (modules/nixos/performance.nix) is used first; the 16 GiB swapfile has lower priority and
+  # holds the image on hibernate. resume_offset: first physical block of the file
+  # (`filefrag -v /var/lib/swapfile`, first extent). Recreating the file changes it.
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024;
+    }
+  ];
+  boot.resumeDevice = "/dev/disk/by-uuid/23420649-2946-4f21-bb3c-111d23d1aee7";
+  boot.kernelParams = [ "resume_offset=34816" ];
+
+  # Lid closed: suspend, and hibernate after an hour asleep so the battery is not drained.
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend-then-hibernate";
+    HandleLidSwitchExternalPower = "suspend";
+  };
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
+
+  # TEMPORARY: SSH for checking the hardware remotely after install. Key login only, no root. Remove when done.
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+  users.users."rand".openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGQAn2QX3RGqz08uqfRf/ntD1lfyWJKoz0D/RQmy1D4f"
+  ];
+
+  # Keep the original value from the install; don't bump it.
+  system.stateVersion = "27.05";
+}

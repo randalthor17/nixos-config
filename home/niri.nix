@@ -1,4 +1,5 @@
 {
+  lib,
   osConfig,
   inputs,
   pkgs,
@@ -24,7 +25,7 @@
     # borders, corner radius); animations.kdl = the animation settings (its "First
     # Time Setup" banner). These includes replace the "add include" buttons, which
     # can't edit the read-only config.kdl. input/binds/outputs/cursor
-    # stay skipped (managed here).
+    # stay skipped (managed here), except input/outputs on the laptop (below).
     extraConfig = ''
       include optional=true "dms/layout.kdl"
       include optional=true "dms/colors.kdl"
@@ -32,6 +33,12 @@
       include optional=true "dms/windowrules.kdl"
       include optional=true "dms/wpblur.kdl"
       include optional=true "dms/animations.kdl"
+    ''
+    # Laptop: touchpad/mouse and display (scale) from Dux's Settings UI too. On the desktop these stay
+    # managed here (settings.input, settings.output).
+    + lib.optionalString (osConfig.networking.hostName == "x1") ''
+      include optional=true "dms/input.kdl"
+      include optional=true "dms/outputs.kdl"
     '';
 
     # settings -> KDL conventions (home-manager's toKDL):

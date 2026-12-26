@@ -6,6 +6,10 @@
     ../../hardware-configuration.nix
     ../../modules/nixos
     ./theme.nix # fonts, icons, cursor, Qt style
+    ./hardware.nix # case display, hoco BT dongle, suspend delay
+    ./flatpaks.nix
+    ../../modules/nixos/virtualization.nix
+    ../../modules/nixos/waydroid.nix
   ];
 
   networking.hostName = "nixos"; # must match the flake attribute

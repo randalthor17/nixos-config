@@ -1,5 +1,13 @@
-{ pkgs, ... }:
+{
+  lib,
+  osConfig,
+  pkgs,
+  ...
+}:
 
+let
+  desktop = osConfig.networking.hostName == "nixos"; # not on the laptop (hosts/x1)
+in
 {
   programs.kitty = {
     enable = true;
@@ -25,23 +33,26 @@
   programs.mpv.enable = true;
   programs.yt-dlp.enable = true;
 
-  home.packages = with pkgs; [
-    # Dux Shell calls `pywalfox` from PATH to theme Firefox (unused with Zen)
-    # pywalfox-native
+  home.packages =
+    with pkgs;
+    [
+      # Dux Shell calls `pywalfox` from PATH to theme Firefox (unused with Zen)
+      # pywalfox-native
 
-    # Files / viewers / media
-    loupe # images
-    pavucontrol
+      # Files / viewers / media
+      loupe # images
+      pavucontrol
 
-    # CLI / network
-    ani-cli
-    copyparty
-    rclone
+      # CLI / network
+      ani-cli
+      copyparty
+      rclone
+    ]
+    ++ lib.optionals desktop [
+      # Windows apps in a container (needs podman, see modules/nixos/services.nix)
+      winboat
 
-    # Windows apps in a container (needs podman, see modules/nixos/services.nix)
-    winboat
-
-    # AMD GPU monitor
-    amdgpu_top
-  ];
+      # AMD GPU monitor
+      amdgpu_top
+    ];
 }

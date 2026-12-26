@@ -11,6 +11,12 @@
 
     lazyvim.url = "github:pfassina/lazyvim-nix";
 
+    # Hardware profiles (hosts/x1: ThinkPad X1 Carbon 7th Gen).
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Material 3 Expressive themes (GTK 3/4, KDE schemes, Qt style), rendered by Dux's matugen via user templates.
     m3e = {
       url = "github:randalthor17/material-dms-themes";
@@ -112,25 +118,29 @@
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      # The attribute name must match networking.hostName (hosts/nixos).
-      nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./hosts/nixos
-          home-manager.nixosModules.home-manager
-          nix-flatpak.nixosModules.nix-flatpak
-          inputs.m3e.nixosModules.default
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = { inherit inputs; };
-              sharedModules = [ inputs.m3e.homeManagerModules.default ];
-              users."rand" = import ./home;
-            };
-          }
-        ];
-      };
+      # One entry per host; the attribute name must match networking.hostName.
+      # nixos: the desktop (hosts/nixos). x1: ThinkPad X1 Carbon 7th Gen (hosts/x1).
+      nixosConfigurations = nixpkgs.lib.genAttrs [ "nixos" "x1" ] (
+        host:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/${host}
+            home-manager.nixosModules.home-manager
+            nix-flatpak.nixosModules.nix-flatpak
+            inputs.m3e.nixosModules.default
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = { inherit inputs; };
+                sharedModules = [ inputs.m3e.homeManagerModules.default ];
+                users."rand" = import ./home;
+              };
+            }
+          ];
+        }
+      );
 
       # Project templates: `nix flake init -t ~/nixos-config#c && direnv allow`
       templates.c = {
