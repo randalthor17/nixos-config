@@ -21,8 +21,9 @@
 
     # Dux Shell writes these into ~/.config/niri/dms/. Included after `settings`
     # so Dux wins. layout.kdl = Settings > System & integrations > niri (gaps,
-    # borders, corner radius); it replaces that page's "add include" button,
-    # which can't edit the read-only config.kdl. input/binds/outputs/cursor
+    # borders, corner radius); animations.kdl = the animation settings (its "First
+    # Time Setup" banner). These includes replace the "add include" buttons, which
+    # can't edit the read-only config.kdl. input/binds/outputs/cursor
     # stay skipped (managed here).
     extraConfig = ''
       include optional=true "dms/layout.kdl"
@@ -30,6 +31,7 @@
       include optional=true "dms/alttab.kdl"
       include optional=true "dms/windowrules.kdl"
       include optional=true "dms/wpblur.kdl"
+      include optional=true "dms/animations.kdl"
     '';
 
     # settings -> KDL conventions (home-manager's toKDL):
