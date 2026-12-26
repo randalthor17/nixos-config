@@ -11,6 +11,13 @@
   imports = [ inputs.helium.homeModules.default ];
   programs.helium.enable = true;
 
+  # Hardware video decode via VA-API (iHD, set in hosts/x1). Chromium leaves it
+  # off on Linux without these. UHD 620 decodes H.264/VP9 but not AV1, so
+  # YouTube AV1 streams still decode on the CPU.
+  programs.helium.flags = [
+    "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder,VaapiIgnoreDriverChecks"
+  ];
+
   # Default browser (Zen stays installed, in "Open with"). Set with xdg-mime on
   # every switch rather than home-manager's xdg.mimeApps: that would make
   # ~/.config/mimeapps.list read-only, and apps register their own URL handlers
