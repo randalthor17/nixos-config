@@ -62,6 +62,20 @@
       CPU_HWP_DYN_BOOST_ON_BAT = 0;
     };
   };
+  # CPU scheduler: scx_lavd instead of the desktop's scx_bpfland (modules/nixos/performance.nix). lavd's core
+  # compaction keeps light loads on as few cores as it can, so the rest stay in deep C-states; bpfland's battery
+  # mode only prefers slower cores, which this CPU (4 identical cores) doesn't have. --autopower picks lavd's
+  # power mode from the system's active power profile (set by TLP), so AC stays fast. Same pinned slice as
+  # scx_loader's own lavd defaults.
+  services.scx-loader.config = {
+    default_sched = lib.mkForce "scx_lavd";
+    default_mode = "Auto";
+    scheds.scx_lavd.auto_mode = [
+      "--autopower"
+      "--pinned-slice-us"
+      "500"
+    ];
+  };
   # Bluetooth stays off at boot; turn it on from the shell when needed.
   hardware.bluetooth.powerOnBoot = false;
   # For measuring: `sudo powertop` (package C-states, wakeups per process, device runtime PM).
