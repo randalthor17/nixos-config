@@ -16,6 +16,24 @@
   # Compressed swap in RAM (zstd, up to 50% of RAM by default)
   zramSwap.enable = true;
 
+  # hoco "CSR" dongle (0a12:0001, really a Barrot clone). Cold at boot it comes
+  # up half-initialised (HCI ver=9 rev=0001), never answers Read Buffer Size
+  # (`Opcode 0x1005 failed: -110`) and bluetooth power-on stalls. One USB reset
+  # after btusb's first attempt makes it come up as its real self (ver=10).
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0a12", ATTR{idProduct}=="0001", \
+      TAG+="systemd", ENV{SYSTEMD_WANTS}+="hoco-bt-reset.service"
+  '';
+  systemd.services.hoco-bt-reset = {
+    description = "Reset hoco fake-CSR Bluetooth dongle once after btusb probe";
+    serviceConfig = {
+      Type = "oneshot";
+      # let btusb probe and time out first (~5s after USB enumeration at boot)
+      ExecStartPre = "${pkgs.coreutils}/bin/sleep 10";
+      ExecStart = "${pkgs.usbutils}/bin/usbreset 0a12:0001";
+    };
+  };
+
   # ---- Audio -------------------------------------------------------------
   security.rtkit.enable = true;
   services.pipewire = {
