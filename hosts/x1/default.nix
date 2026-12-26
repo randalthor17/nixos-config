@@ -51,8 +51,22 @@
       PCIE_ASPM_ON_AC = "performance";
       RUNTIME_PM_ON_AC = "on";
       WIFI_PWR_ON_AC = "off";
+
+      # Battery idle draw. TLP's default ASPM policy on battery is the firmware's ("default"), which leaves the
+      # PCIe L1 substates off; without L1.2 on the NVMe and Wi-Fi links the package rarely gets past PC3, while
+      # with it it can reach PC8-PC10 at idle. Check with `sudo powertop` (Idle stats, "Pkg(HW)" column).
+      PCIE_ASPM_ON_BAT = "powersupersave";
+      PCIE_ASPM_ON_SAV = "powersupersave";
+      # No HWP dynamic boost on battery: brief wakeups (timers, notifications) don't jump to turbo clocks.
+      # Turbo itself stays on in "balanced"; "power-saver" turns it off (TLP's default for that profile).
+      CPU_HWP_DYN_BOOST_ON_BAT = 0;
     };
   };
+  # Bluetooth stays off at boot; turn it on from the shell when needed.
+  hardware.bluetooth.powerOnBoot = false;
+  # For measuring: `sudo powertop` (package C-states, wakeups per process, device runtime PM).
+  # Not powertop's auto-tune service: it fights TLP and autosuspends USB input devices.
+  environment.systemPackages = [ pkgs.powertop ];
 
   # ---- Laptop peripherals ------------------------------------------------------
   services.fprintd.enable = true; # Synaptics 06cb:00bd; enroll with `fprintd-enroll`
@@ -101,7 +115,12 @@
     }
   ];
   boot.resumeDevice = "/dev/disk/by-uuid/23420649-2946-4f21-bb3c-111d23d1aee7";
-  boot.kernelParams = [ "resume_offset=34816" ];
+  boot.kernelParams = [
+    "resume_offset=34816"
+    # Kernel soft/hard-lockup watchdog off: its per-CPU timer wakes every core every few seconds.
+    # (TLP already turns the NMI watchdog off; this also stops the softlockup hrtimer.)
+    "nowatchdog"
+  ];
 
   # Lid closed: suspend, and hibernate after an hour asleep so the battery is not drained.
   services.logind.settings.Login = {
