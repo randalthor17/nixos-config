@@ -33,12 +33,22 @@
     config.default_sched = "scx_bpfland";
   };
 
+  # Rule-based nice/ionice (root, so it can raise priority): compositor, shell
+  # and audio above normal apps, background tools below. Complements bpfland.
+  services.ananicy = {
+    enable = true;
+    package = pkgs.ananicy-cpp;
+    rulesProvider = pkgs.ananicy-rules-cachyos;
+  };
+
   # ---- Memory ----------------------------------------------------------------
   # zram is far faster than the SATA swap partition (which stays as overflow at
   # lower priority), so swap to it early and in single pages:
   # - swappiness 180: prefer compressing cold anon pages over dropping file cache
   # - page-cluster 0: no readahead on swap-in (pointless for compressed RAM)
   # - watermarks: wake kswapd earlier, no boosting after fragmentation events
+  # - dirty limits: start writeback early and cap dirty data, so big writes
+  #   (downloads, USB copies) flush in short bursts instead of stalling the desktop
   zramSwap = {
     enable = true;
     memoryPercent = 100; # max uncompressed size; zstd fits ~3x into actual RAM
@@ -48,6 +58,8 @@
     "vm.page-cluster" = 0;
     "vm.watermark_boost_factor" = 0;
     "vm.watermark_scale_factor" = 125;
+    "vm.dirty_background_bytes" = 67108864; # 64 MiB
+    "vm.dirty_bytes" = 268435456; # 256 MiB
   };
 
   # Kill the offending user app (by memory pressure) before the whole desktop
@@ -70,6 +82,20 @@
     daemonCPUSchedPolicy = "idle";
     daemonIOSchedClass = "idle";
   };
+  # Idle policy alone doesn't bound cgroup CPU share; a low weight does.
+  systemd.services.nix-daemon.serviceConfig.CPUWeight = 10;
+
+  # The weekly store dedup yields to everything, like the daemon above.
+  systemd.services.nix-optimise.serviceConfig = {
+    CPUSchedulingPolicy = "idle";
+    IOSchedulingClass = "idle";
+  };
+
+  # BFQ on SATA/USB disks: keeps the desktop's small reads responsive while a
+  # build or the store optimise saturates the disk. NVMe stays on none.
+  services.udev.extraRules = ''
+    ACTION=="add|change", KERNEL=="sd[a-z]*", ATTR{queue/scheduler}="bfq"
+  '';
 
   # ---- Boot / services -------------------------------------------------------
   # Don't block boot on libvirt-guests restoring VMs; libvirtd still starts.
