@@ -24,4 +24,37 @@
       application/x-extension-shtml application/x-extension-xhtml \
       application/x-extension-xht
   '';
+
+  # Chrome-installed web apps (e.g. Lingbao MK75 driver) get an Exec= line with
+  # helium-wrapper's resolved store path (CHROME_WRAPPER), which dies at the next
+  # Helium update + GC. Rewrite it to the profile path on every change.
+  systemd.user.services.helium-fix-desktop = {
+    Unit.Description = "Point Helium web-app shortcuts at the profile path";
+    Service = {
+      Type = "oneshot";
+      ExecStart = toString (
+        pkgs.writeShellScript "helium-fix-desktop" ''
+          for f in "$HOME"/.local/share/applications/chrome-*.desktop "$HOME"/Desktop/chrome-*.desktop; do
+            [ -f "$f" ] || continue
+            # grep guard: sed -i bumps mtime, would retrigger the path unit forever
+            ${pkgs.gnugrep}/bin/grep -qE '^Exec=/nix/store/[^ ]*/opt/helium/helium-wrapper' "$f" || continue
+            ${pkgs.gnused}/bin/sed -i -E \
+              "s|^Exec=/nix/store/[^ ]*/opt/helium/helium-wrapper|Exec=/etc/profiles/per-user/$USER/bin/helium|" "$f"
+          done
+        ''
+      );
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+  systemd.user.paths.helium-fix-desktop = {
+    Unit.Description = "Watch Helium web-app shortcuts";
+    Path = {
+      PathModified = [
+        "%h/.local/share/applications"
+        "%h/Desktop"
+      ];
+      Unit = "helium-fix-desktop.service";
+    };
+    Install.WantedBy = [ "paths.target" ];
+  };
 }
