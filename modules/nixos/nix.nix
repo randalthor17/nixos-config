@@ -16,6 +16,12 @@
     flake = "/home/rand/nixos-config";
   };
 
+  # Man pages only: no /share/doc or info outputs in the system profile. Each one
+  # is another package output to fetch, or build when the cache lacks it (e.g.
+  # python3's Sphinx docs). The NixOS manual stays: it provides configuration.nix(5).
+  documentation.doc.enable = false;
+  documentation.info.enable = false;
+
   nix.gc = {
     automatic = true;
     dates = "weekly";
