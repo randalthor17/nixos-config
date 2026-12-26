@@ -12,6 +12,8 @@
     evdiDevices = 1;
   };
 
-  # The daemon (pdispd) starts with the session; the tray app only when launched by hand (pdisp gui).
+  # Neither starts with the session: launch the tray app by hand (pdisp gui) and start the daemon from it,
+  # or with `systemctl --user start pdispd`.
   systemd.user.services.pdisp-gui.wantedBy = lib.mkForce [ ];
+  systemd.user.services.pdispd.wantedBy = lib.mkForce [ ];
 }
