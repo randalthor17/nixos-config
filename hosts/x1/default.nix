@@ -101,19 +101,6 @@
   };
   systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
 
-  # TEMPORARY: SSH for checking the hardware remotely after install. Key login only, no root. Remove when done.
-  services.openssh = {
-    enable = true;
-    settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-      PermitRootLogin = "no";
-    };
-  };
-  users.users."rand".openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGQAn2QX3RGqz08uqfRf/ntD1lfyWJKoz0D/RQmy1D4f"
-  ];
-
   # Keep the original value from the install; don't bump it.
   system.stateVersion = "27.05";
 }
