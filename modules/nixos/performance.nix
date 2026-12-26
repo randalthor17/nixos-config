@@ -6,7 +6,22 @@
   # ---- Kernel ----------------------------------------------------------------
   # Newest mainline: latest amdgpu/amd-pstate/sched_ext work. Out-of-tree modules
   # (evdi, hid-hwre, hid-valuetop, it87) are rebuilt against it.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_latest.extend (
+    _: prev: {
+      # evdi 1.15.1 doesn't build on 7.4 (drm_fb_helper.h is gone); upstream
+      # master has the fix but no release yet. Drop once nixpkgs ships > 1.15.1.
+      evdi = prev.evdi.overrideAttrs {
+        version = "1.15.1-unstable-2026-12-04";
+        patches = [ ]; # nixpkgs' conftest fix is upstream now
+        src = pkgs.fetchFromGitHub {
+          owner = "DisplayLink";
+          repo = "evdi";
+          rev = "bd30781170116687cc6bc8615231dc8a9ab74205";
+          hash = "sha256-f0RYmDbF5wdCEcfaNuv+7SdrDmbFluSTRSM9hIRo1Lk=";
+        };
+      };
+    }
+  );
 
   # ---- CPU scheduler -----------------------------------------------------------
   # sched_ext BPF scheduler: bpfland prioritises interactive tasks (the ones that

@@ -7,7 +7,6 @@
     ./hardware.nix
     ./services.nix
     ./pdisp.nix
-    ./dux.nix
     ./desktop.nix
     ./dux-plugins.nix
     ./fonts.nix

@@ -84,10 +84,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Dux packages and their NixOS modules come from here until 2.2 reaches nixos-unstable
-    # (modules/nixos/dux.nix). Drop this input and that module then.
-    nixpkgs-dux.url = "github:nixos/nixpkgs/nixos-unstable-small";
-
     # Qt platform theme (KDE color-scheme based), see modules/nixos/theme.nix.
     qtengine = {
       url = "github:kossLAN/qtengine";
