@@ -108,7 +108,7 @@
     HandleLidSwitch = "suspend-then-hibernate";
     HandleLidSwitchExternalPower = "suspend";
   };
-  systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "10min";
 
   # Keep the original value from the install; don't bump it.
   system.stateVersion = "27.05";
