@@ -42,6 +42,15 @@
       # Battery wear: start charging below 75 %, stop at 80 %. Full charge once: `sudo tlp fullcharge`.
       START_CHARGE_THRESH_BAT0 = 75;
       STOP_CHARGE_THRESH_BAT0 = 80;
+      # On AC (TLP's "performance" profile, picked automatically when plugged in): full speed for responsiveness.
+      # Battery keeps TLP's defaults ("balanced").
+      CPU_SCALING_GOVERNOR_ON_AC = "performance";
+      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+      CPU_BOOST_ON_AC = 1;
+      PLATFORM_PROFILE_ON_AC = "performance";
+      PCIE_ASPM_ON_AC = "performance";
+      RUNTIME_PM_ON_AC = "on";
+      WIFI_PWR_ON_AC = "off";
     };
   };
 
