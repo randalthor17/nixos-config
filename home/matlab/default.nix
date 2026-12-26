@@ -1,37 +1,58 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
 
-# MATLAB lives in ~/Matlab and runs inside the "matlab" distrobox (Ubuntu 24.04,
-# created by ./setup-matlab-box.sh). Home is shared, so the same path works inside
-# and outside the container.
+# MATLAB lives in ~/Matlab and runs in a plain podman container (Ubuntu 24.04, see
+# ./Containerfile), started by `matlab-box`. No distrobox: nothing inside the container
+# comes from the Nix store, so garbage collection and updates can't break it.
+# Home is mounted at the same path, so MATLAB's prefs and licence work as before.
+# Needs podman (modules/nixos/services.nix). First launch builds the image;
+# rebuild it with `matlab-box build`.
 let
   matlabDir = "${config.home.homeDirectory}/Matlab";
-  # distrobox forwards the host's Nix session env into the container. Those paths
-  # (LD_LIBRARY_PATH -> Nix alsa-lib built against a newer glibc, Qt/GTK plugin dirs,
-  # QT_QPA_PLATFORM=wayland) break MATLAB's own bundled libs, so drop them.
-  scrub = lib.concatMapStringsSep " " (v: "-u ${v}") [
-    "LD_LIBRARY_PATH"
-    "QT_PLUGIN_PATH"
-    "QML2_IMPORT_PATH"
-    "QT_QPA_PLATFORM"
-    "QTWEBKIT_PLUGIN_PATH"
-    "GTK_PATH"
-    "GIO_EXTRA_MODULES"
-    "LOCALE_ARCHIVE"
-    "LOCALE_ARCHIVE_2_27"
-  ];
+  image = "localhost/matlab-box";
+  matlabBox = pkgs.writeShellScriptBin "matlab-box" ''
+    # podman needs the setuid newuidmap from the NixOS wrappers.
+    export PATH=/run/wrappers/bin:/run/current-system/sw/bin:$PATH
+
+    build() {
+      podman build --pull=newer -t ${image} -f ${./Containerfile} "$(mktemp -d)"
+    }
+
+    run_in_box() {
+      tty=$1; shift
+      podman image exists ${image} || {
+        ${pkgs.libnotify}/bin/notify-send "MATLAB" "Building the container image, this takes a few minutes" || true
+        build
+      }
+      # Host user and home, host network (licence is tied to the host's name and MAC),
+      # X11 through xwayland-satellite's socket (MATLAB runs on xcb), GPU for OpenGL.
+      exec podman run --rm --name matlab-box $tty \
+        --userns=keep-id --user "$(id -u):$(id -g)" \
+        --network host --ipc host --security-opt label=disable \
+        --hostname "$(cat /proc/sys/kernel/hostname)" --device /dev/dri \
+        -v "$HOME:$HOME" -w "$HOME" -e HOME -e USER \
+        -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY -e QT_QPA_PLATFORM=xcb \
+        ${image} "$@"
+    }
+
+    case "''${1:-run}" in
+      build) build ;;
+      shell) run_in_box -it bash ;;
+      run) run_in_box "" ${matlabDir}/bin/matlab -desktop ;;
+      *) echo "usage: matlab-box [run|shell|build]" >&2; exit 2 ;;
+    esac
+  '';
 in
 {
-  home.packages = [ pkgs.distrobox ]; # needs podman, see modules/nixos/services.nix
+  home.packages = [ matlabBox ];
 
   xdg.desktopEntries.launch-matlab = {
     name = "Launch Matlab";
     genericName = "Technical Computing";
-    exec = "${pkgs.distrobox}/bin/distrobox enter matlab -- env ${scrub} QT_QPA_PLATFORM=xcb ${matlabDir}/bin/matlab -desktop";
+    exec = "${matlabBox}/bin/matlab-box run";
     icon = "${matlabDir}/bin/glnxa64/cef_resources/matlab_icon.png";
     terminal = false;
     categories = [
