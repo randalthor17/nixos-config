@@ -58,7 +58,8 @@
 
       hotkey-overlay.skip-at-startup = { };
 
-      output = {
+      # The desktop's monitor. On the laptop Dux's display settings own the outputs (dms/outputs.kdl).
+      output = lib.mkIf (osConfig.networking.hostName == "nixos") {
         _args = [ "DP-1" ];
         mode = "1920x1080@99.999";
         # VRR only while a window with the variable-refresh-rate rule is on
