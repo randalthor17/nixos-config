@@ -12,7 +12,9 @@
       # NH_FLAKE is set system-wide by programs.nh.flake (modules/nixos/nix.nix)
       nfmt = "treefmt -C \"$NH_FLAKE\"";
       rebuild = "nfmt && nh os switch";
-      update = "nfmt && nh os switch --update";
+      # Pull first: GitHub has the CI bumps and the other machine's commits. --rebase keeps local commits on top,
+      # --autostash keeps uncommitted changes.
+      update = "git -C \"$NH_FLAKE\" pull --rebase --autostash && nfmt && nh os switch --update";
     };
   };
 
