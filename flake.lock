@@ -51,11 +51,11 @@
     "dux-plugin-fcitx5-indicator": {
       "flake": false,
       "locked": {
-        "lastModified": 1792773305,
-        "narHash": "sha256-p3RIkI0ffGbxxpkEYmCwLNmSCQyp+gw+bJcnPSHpT4E=",
+        "lastModified": 1798291426,
+        "narHash": "sha256-YitJLyw1xLvrL9L0PDhwHfvumecwQRkUwseIN+H7dYg=",
         "owner": "Nixie24",
         "repo": "dux-plugin-fcitx5-indicator",
-        "rev": "0adcb53fc75c422e9cdc9281540d51f3e9e986b8",
+        "rev": "db14bf9ee28b98008aef08b6da004f0ae7fd121b",
         "type": "github"
       },
       "original": {
@@ -98,11 +98,11 @@
     "dux-plugin-official": {
       "flake": false,
       "locked": {
-        "lastModified": 1798052028,
-        "narHash": "sha256-vJ+kBY1HaVeM1vLEBz9fF9p7VHHRUG1WrpTPM9WiSqA=",
+        "lastModified": 1798297970,
+        "narHash": "sha256-emVMIwkuw3NTWsFNYoRDrhbk3EiHcpkCewvLXVcz5CE=",
         "owner": "duxlabs-dev",
         "repo": "dux-plugins",
-        "rev": "6c492c222574ce56b044efac94eae397d6e773ff",
+        "rev": "6ce8fb82a0df080cc927eef9140e2711b64ef6ea",
         "type": "github"
       },
       "original": {
@@ -208,11 +208,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798081427,
-        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
+        "lastModified": 1798249372,
+        "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
+        "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
         "type": "github"
       },
       "original": {
@@ -227,11 +227,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798141901,
-        "narHash": "sha256-Xhjva2kdp1GYk6S7OouBfivSfJ8FCTWCj5sUmjTHBdw=",
+        "lastModified": 1798251834,
+        "narHash": "sha256-/2spP9Eup36LLrKhws8RIF7q/eAWGNBfFT4yqdzONSc=",
         "owner": "pfassina",
         "repo": "lazyvim-nix",
-        "rev": "c4cb52f325648f4cdd435743d147d3118fc2c4e6",
+        "rev": "7d220ca67e32b42a4a7e6849dbe39055ab8545b0",
         "type": "github"
       },
       "original": {
@@ -299,11 +299,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798198005,
-        "narHash": "sha256-t14xMSez8GbHLJc1ZN+X1s1xQcZmaor+Tbjhg5WeeJ0=",
+        "lastModified": 1798301337,
+        "narHash": "sha256-mMkFI51qykggKq8Ad/dP+o3ezpJrFj6h3aGl+RGw6tU=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "59f3954e7d118fec6b5e002821e36bbf5d246bab",
+        "rev": "c9ac4ad6463f8ad06d145ba850c41260a1048df6",
         "type": "github"
       },
       "original": {
