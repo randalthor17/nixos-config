@@ -65,10 +65,24 @@
       libpulseaudio
       pipewire
 
+      # GStreamer (Sunbird's screen-share video dlopens libgstreamer-1.0.so.0).
+      # Plugins land in lib/gstreamer-1.0 of the nix-ld env; see sessionVariables.
+      gst_all_1.gstreamer
+      gst_all_1.gst-plugins-base
+      gst_all_1.gst-plugins-good
+      gst_all_1.gst-plugins-bad
+      gst_all_1.gst-plugins-ugly
+      gst_all_1.gst-libav
+
       # Chromium/Electron runtime
       nss
       nspr
       cups
     ];
   };
+
+  # A Nix-built libgstreamer only looks for plugins in its own store path, so
+  # non-Nix binaries loading it through nix-ld find no elements without this.
+  # Nix-wrapped apps prepend their own plugin path and are unaffected.
+  environment.sessionVariables.GST_PLUGIN_SYSTEM_PATH_1_0 = "/run/current-system/sw/share/nix-ld/lib/gstreamer-1.0";
 }
