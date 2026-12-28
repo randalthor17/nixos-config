@@ -16,6 +16,7 @@
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x1-7th-gen
     ../../modules/nixos
     ../nixos/theme.nix # same fonts, icons, cursor, Qt style as the desktop
+    ./mic.nix # internal mic: Fortemedia's Windows processing via fmhost, with echo cancellation
   ];
 
   networking.hostName = "x1"; # must match the flake attribute
