@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
@@ -138,6 +139,35 @@
     HandleLidSwitchExternalPower = "suspend";
   };
   systemd.sleep.settings.Sleep.HibernateDelaySec = "10min";
+
+  # ---- Boot speed ----------------------------------------------------------------
+  # Menu (older generations) shows for 1 s; press a key to stop the countdown.
+  boot.loader.timeout = lib.mkForce 1;
+  # systemd-boot reads the kernel and initrd through the firmware's slow FAT driver, so
+  # initrd size is loader time. The stock microcode image carries every Intel CPU (16 MB,
+  # uncompressed); keep only this i5-8265U's: family 6, model 142, stepping 12 = 0x806ec.
+  hardware.cpu.intel.microcodePackage = pkgs.microcode-intel.overrideAttrs (old: {
+    installPhase = lib.replaceStrings [ " -w kernel/" ] [ " -s 0x806ec -w kernel/" ] old.installPhase;
+  });
+  # Root is a plain ext4 partition: no LVM, no LUKS, so the initrd needs neither lvm2 nor
+  # the TPM2 stack (tpm2-tss, openssl). TPM use after boot (systemd-creds) does not
+  # depend on these.
+  boot.initrd.services.lvm.enable = false;
+  boot.initrd.systemd.tpm2.enable = false;
+  # Smaller initrd to read; zstd decompresses as fast at -19 as at the default -10.
+  boot.initrd.compressorArgs = [
+    "-19"
+    "-T0"
+  ];
+  # Home Manager reruns its whole activation on every boot (~1.7 s, and it holds back
+  # systemd-user-sessions, so the greeter waits). The links in ~ persist across boots, so
+  # skip it when the generation it would activate is already the current one. A switch
+  # or a boot into a new generation still activates (the store paths differ).
+  systemd.services."home-manager-rand".serviceConfig.ExecCondition =
+    let
+      hm = config.home-manager.users."rand";
+    in
+    "${pkgs.bash}/bin/bash -c '[ \"$(${pkgs.coreutils}/bin/readlink ${hm.home.homeDirectory}/.local/state/home-manager/gcroots/current-home)\" != ${hm.home.activationPackage} ]'";
 
   # Keep the original value from the install; don't bump it.
   system.stateVersion = "27.05";
