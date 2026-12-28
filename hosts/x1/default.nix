@@ -95,10 +95,6 @@
   # polkit's auth helper runs sandboxed (DevicePolicy=closed, only USB devices allowed for fprintd), so Howdy
   # can't open the IR camera there and polkit auth fails. Allow video4linux devices too.
   systemd.services."polkit-agent-helper@".serviceConfig.DeviceAllow = [ "char-video4linux rw" ];
-  # No gnome-keyring here (not needed): logging in with face or fingerprint can't unlock it (it needs the
-  # password), so it prompted after every login. Apps fall back without a Secret Service (Chromium-based ones
-  # use their "basic" store); GNOME Online Accounts can't store logins.
-  services.gnome.gnome-keyring.enable = lib.mkForce false;
   # IR LEDs: off by default on many ThinkPads. One-time, with the lid open: `sudo linux-enable-ir-emitter configure`.
   services.linux-enable-ir-emitter.enable = true;
   # Face first (4 s timeout), then fingerprint (waits for a touch), then password. Howdy defaults to after fprintd.
