@@ -27,6 +27,10 @@ let
         ${pkgs.libnotify}/bin/notify-send "MATLAB" "Building the container image, this takes a few minutes" || true
         build
       }
+      # udisksctl mounts under /run/media/$USER; rslave so drives mounted after
+      # start show up too. Only bound if the dir exists (udisks makes it on first mount).
+      media=""
+      [ -d "/run/media/$USER" ] && media="-v /run/media/$USER:/run/media/$USER:rslave"
       # Host user and home, host network (licence is tied to the host's name and MAC),
       # X11 through xwayland-satellite's socket (MATLAB runs on xcb), GPU for OpenGL.
       exec podman run --rm --name matlab-box $tty \
@@ -34,6 +38,7 @@ let
         --network host --ipc host --security-opt label=disable \
         --hostname "$(cat /proc/sys/kernel/hostname)" --device /dev/dri \
         -v "$HOME:$HOME" -w "$HOME" -e HOME -e USER \
+        $media \
         -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY -e QT_QPA_PLATFORM=xcb \
         ${image} "$@"
     }
