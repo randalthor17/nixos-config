@@ -67,11 +67,11 @@
     "dux-plugin-hthienloc": {
       "flake": false,
       "locked": {
-        "lastModified": 1798330195,
-        "narHash": "sha256-TJFGccom9WKIAEG1KmdPT7EJfB7sYXCN7EXLBeUfGR8=",
+        "lastModified": 1798566747,
+        "narHash": "sha256-QgAsblxLXATvYiGrJtELeBE759ZyBUP8dVfaB9L7CIY=",
         "owner": "hthienloc",
         "repo": "dms-plugins",
-        "rev": "e43131f2137bc29334352be997f7dba7204ff69b",
+        "rev": "a5bcc5ab52cda12d728a009af80cbfdfb20c7bca",
         "type": "github"
       },
       "original": {
