@@ -35,11 +35,11 @@
     "dux-plugin-emoji-launcher": {
       "flake": false,
       "locked": {
-        "lastModified": 1794595716,
-        "narHash": "sha256-pTXb+f5mHgRkfLHlXrp/QJXP8156VgzQ13kXv8a0rto=",
+        "lastModified": 1798683026,
+        "narHash": "sha256-mmQc+pcO0zW1bQNTk3BlXfqMvwqmz/L8+043a6neIqI=",
         "owner": "devnullvoid",
         "repo": "dms-emoji-launcher",
-        "rev": "cd7bbba76c0d9b8da65337de5125659846e1ce5c",
+        "rev": "b24315e6958d5d226c80f2a6aee7d2199e63428b",
         "type": "github"
       },
       "original": {
