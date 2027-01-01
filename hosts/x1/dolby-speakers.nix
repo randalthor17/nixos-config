@@ -30,7 +30,9 @@
 # widener); the convolver, copy and mixer nodes are PipeWire built-ins.
 let
   irs = ./dolby/Dolby_Dynamic_Balanced.irs;
-  conf = builtins.replaceStrings [ "@IRS@" ] [ "${irs}" ] (builtins.readFile ./dolby/Dolby_Dynamic_Balanced.conf);
+  conf = builtins.replaceStrings [ "@IRS@" ] [ "${irs}" ] (
+    builtins.readFile ./dolby/Dolby_Dynamic_Balanced.conf
+  );
 in
 {
   services.pipewire = {

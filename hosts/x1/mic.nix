@@ -37,7 +37,10 @@ in
 {
   systemd.user.services.x1-fortemedia-mic = {
     description = "Fortemedia SAMSoft mic processing for the X1 Carbon 7th (FMAPO64.dll via fmhost)";
-    after = [ "pipewire.service" "wireplumber.service" ];
+    after = [
+      "pipewire.service"
+      "wireplumber.service"
+    ];
     partOf = [ "pipewire.service" ];
     wantedBy = [ "pipewire.service" ];
     unitConfig.ConditionPathExists = "%h/.local/share/fmhost/windows/system32/fmapo64.dll";

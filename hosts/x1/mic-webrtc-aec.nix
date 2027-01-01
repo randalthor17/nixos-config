@@ -47,7 +47,8 @@ let
             }
         }
     ]
-  '';in
+  '';
+in
 {
   services.pipewire.configPackages = [
     (pkgs.writeTextDir "share/pipewire/pipewire.conf.d/61-x1-mic-webrtc-aec.conf" conf)
