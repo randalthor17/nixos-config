@@ -7,6 +7,12 @@
       "flakes"
     ];
     auto-optimise-store = true;
+    # Cachix cache built by .github/workflows/cachix.yml (x1's evdi + kernel
+    # modules + initrd), so rebuilds download them instead of compiling.
+    extra-substituters = [ "https://randalthor17.cachix.org" ];
+    extra-trusted-public-keys = [
+      "randalthor17.cachix.org-1:hQAgsjB0Hra+KJqYwCaxtgdOW4WGEY42lmVe66rjnCw="
+    ];
   };
 
   # Flakes only: keep <nixpkgs> pinned to the flake registry, without the
