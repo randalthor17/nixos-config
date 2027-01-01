@@ -8,9 +8,9 @@
 
 {
   # Touch and pen of the pdisp monitor go to that monitor only (adds input.touch and input.tablet below).
-  # Desktop only: pdisp itself (modules/nixos/pdisp.nix) is imported by hosts/nixos alone.
+  # Both hosts import pdisp (hosts/nixos, hosts/x1).
   imports = [ inputs.pdisp.homeManagerModules.default ];
-  programs.pdisp.niri.enable = osConfig.networking.hostName == "nixos";
+  programs.pdisp.niri.enable = true;
 
   # niri itself is installed system-wide (modules/nixos/desktop.nix), so this module
   # only owns the config: no session units or portal config from home-manager.

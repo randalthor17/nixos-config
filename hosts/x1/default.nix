@@ -15,6 +15,7 @@
     # throttled (fixes the Whiskey Lake power-limit throttling), intel CPU, SSD trim, trackpoint, laptop defaults
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x1-7th-gen
     ../../modules/nixos
+    ../../modules/nixos/pdisp.nix # Android as a second monitor; pdispd not started at login
     ../nixos/theme.nix # same fonts, icons, cursor, Qt style as the desktop
     ./dolby-speakers.nix # Windows Dolby speaker tuning as a PipeWire filter chain
     ./mic.nix # internal mic: Fortemedia's Windows processing via fmhost, with echo cancellation
