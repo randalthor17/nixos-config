@@ -9,6 +9,11 @@
     auto-optimise-store = true;
   };
 
+  # Flakes only: keep <nixpkgs> pinned to the flake registry, without the
+  # default /nix/var/nix/profiles/per-user/root/channels entry (that profile
+  # does not exist without channels, so Nix warns about it on every lookup).
+  nix.nixPath = [ "nixpkgs=flake:nixpkgs" ];
+
   # nh: nicer rebuilds (`nh os switch`); knows the flake path, so no --flake needed.
   # GC stays with nix.gc below (programs.nh.clean would conflict with it).
   programs.nh = {
