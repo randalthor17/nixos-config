@@ -14,7 +14,7 @@
 #   volmax:       the +5 dB loudness boost, on the regulator input (default slot), so the per-band
 #                 limiter tames the boosted bass before the brickwall
 # Added by hand after the converter run (it emits no virtualizer): a Calf Stereo Tools widener ("widen",
-# last node) as a stand-in for DAX's surround virtualizer (surround-boost 96 on this profile). The
+# before "safety") as a stand-in for DAX's surround virtualizer (surround-boost 96 on this profile). The
 # converter's DAX captures found no width change on stereo content, so this is an approximation. Set
 # its stereo_base (0 = off, 1 = max) in ./dolby/Dolby_Dynamic_Balanced.conf. Also added: "safety", a copy
 # of the final limiter placed last, because the virtual-bass mix and the widener both come after the

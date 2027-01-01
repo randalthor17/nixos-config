@@ -26,7 +26,7 @@ in
   ];
 
   # Kernel support the Googlebook image needs, as out-of-tree modules for exactly the running kernel (reboot after a kernel update is
-  # not special: they are rebuilt with it). Same two packages as the gbos-waydroid project's `nixosModules.kernel`:
+  # not special: they are rebuilt with it). Same legacy-iptables and secctx packages as the gbos-waydroid project's `nixosModules.kernel`, plus gbos_vexemu:
   #  - legacy iptables tables: Android's netd uses the legacy API and nixpkgs kernels are built without it
   #  - gbos_secctx_generic: binder security context for keystore2 when no LSM is active (see pkgs/gbos-kernel/)
   boot.extraModulePackages = [

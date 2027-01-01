@@ -136,7 +136,7 @@
     "nowatchdog"
   ];
 
-  # Lid closed: suspend, and hibernate after an hour asleep so the battery is not drained.
+  # Lid closed: suspend, and hibernate after 10 minutes asleep so the battery is not drained.
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend-then-hibernate";
     HandleLidSwitchExternalPower = "suspend";

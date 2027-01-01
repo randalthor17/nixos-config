@@ -12,7 +12,7 @@
   hardware.i2c.enable = true;
   environment.systemPackages = [ pkgs.ddcutil ];
 
-  # Compressed swap in RAM (zstd, up to 50% of RAM by default)
+  # Compressed swap in RAM (zstd; performance.nix raises it to 100% of RAM)
   zramSwap.enable = true;
 
   # ---- Audio -------------------------------------------------------------

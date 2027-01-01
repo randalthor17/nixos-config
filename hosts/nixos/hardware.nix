@@ -16,7 +16,7 @@
     description = "Reset hoco fake-CSR Bluetooth dongle once after btusb probe";
     serviceConfig = {
       Type = "oneshot";
-      # let btusb probe and time out first (~5s after USB enumeration at boot)
+      # let btusb probe and time out first (~5s after USB enumeration at boot); 10s gives it margin
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 10";
       ExecStart = "${pkgs.usbutils}/bin/usbreset 0a12:0001";
     };

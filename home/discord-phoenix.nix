@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 # Discord Phoenix + Sunbird live in ~/.local/opt/discord-phoenix and
-# ~/.local/share/sunbird, installed and self-updated by Sunbird's own installer
+# ~/.local/share/discord-phoenix/sunbird, installed and self-updated by Sunbird's own installer
 # (like MATLAB: the vendor owns the install, the config only provides tooling).
 # Pinning the build here would fight Sunbird, which picks the build it supports.
 # The binary runs through nix-ld (modules/nixos/nix-ld.nix), no extra libraries.

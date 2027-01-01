@@ -18,7 +18,8 @@ in
     extraConfig = "globinclude dank-*.conf";
   };
 
-  # Replaced by Zen (home/zen.nix), which carries the same Pywalfox setup.
+  # Firefox replaced by Helium (home/helium.nix); Zen (home/zen.nix) is
+  # disabled for now (see flake.nix).
   # programs.firefox = {
   #   enable = true;
   #   # Pywalfox: native host + extension (Dux Shell themes Firefox through it).
@@ -36,7 +37,7 @@ in
   home.packages =
     with pkgs;
     [
-      # Dux Shell calls `pywalfox` from PATH to theme Firefox (unused with Zen)
+      # Dux Shell calls `pywalfox` from PATH to theme Firefox (unused while Helium is the default)
       # pywalfox-native
 
       # Files / viewers / media

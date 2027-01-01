@@ -33,7 +33,7 @@
 
 static const double mic_x[NMIC] = { -0.091, -0.055, 0.055, 0.091 };
 static const double speed_of_sound = 343.0;
-/* MVDR only up to 2 kHz. Above that the 110 mm outer pair aliases spatially, the noise estimate can't tell the
+/* MVDR only up to 2 kHz. Above that the 182 mm outer pair aliases spatially, the noise estimate can't tell the
  * talker from interference, and adapting only dulled front speech (1.2..6 kHz -2.6 dB at 7500 Hz vs -1.5 dB at
  * 2000 Hz) while rejection of a second talker stayed the same (+3.6/+4.2 dB). Fortemedia's file says 7500. */
 static const double band_lo = 100.0, band_hi = 2000.0;
@@ -165,7 +165,7 @@ static void update_weights(X1BF *s, int k, double angle, double loading) {
     double tr = 0;
     for (int m = 0; m < NMIC; m++) tr += creal(s->R[k][m][m]);
     double delta = loading * tr / NMIC + 1e-12;
-    /* White-noise gain limit: |w|^2 <= 4x delay-and-sum's (1/NMIC), i.e. at most ~6 dB worse WNG. */
+    /* White-noise gain limit: |w|^2 <= 10x delay-and-sum's (1/NMIC), i.e. at most ~10 dB worse WNG. */
     const double wng_max = wng_factor / NMIC;
     for (int tries = 0; tries < 6; tries++, delta *= 4) {
         for (int i = 0; i < NMIC; i++)

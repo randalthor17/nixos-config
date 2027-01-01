@@ -43,7 +43,7 @@ in
     # prebuilt local repo into the user installation on each switch (nix-flatpak can't pick between two branches of one ID).
     # New runtime branch: build it in ~/git-repos/material-dms-themes (flatpak/build.sh BRANCH --repo flatpak/repo), add it here.
     # GTK 3 Flatpak apps: per-app GTK_THEME=M3E override (sandboxes cannot read settings.ini and get no gtk-theme from the portal).
-    # Desktop only: the laptop (hosts/x1) has no flatpak apps (hosts/nixos/flatpaks.nix).
+    # Desktop only: only the desktop declares system flatpak apps (hosts/nixos/flatpaks.nix).
     flatpak.gtk3Apps = lib.optionals desktop [ "org.jp_minerals.VESTA" ];
     flatpak.extensions = lib.optionals desktop [ "6.11" ];
   };

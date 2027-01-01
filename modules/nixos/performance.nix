@@ -1,11 +1,12 @@
 { lib, pkgs, ... }:
 
-# Performance tuning for this desktop (Ryzen 5 7600, 15 GB RAM, SATA SSD root).
+# Performance tuning for the desktop (Ryzen 5 7600, 15 GB RAM, SATA SSD root),
+# shared with the laptop (hosts/x1 overrides the scheduler and uses a swapfile).
 # Not for gaming: favours desktop responsiveness under load (builds, VMs).
 {
   # ---- Kernel ----------------------------------------------------------------
   # Newest mainline: latest amdgpu/amd-pstate/sched_ext work. Out-of-tree modules
-  # (evdi, hid-hwre, hid-valuetop, it87) are rebuilt against it.
+  # (evdi, hid-hwre, hid-valuetop) are rebuilt against it.
   boot.kernelPackages = pkgs.linuxPackages_latest.extend (
     _: prev: {
       # evdi 1.15.1 doesn't build on 7.4 (drm_fb_helper.h is gone); upstream
@@ -69,7 +70,7 @@
   # ---- Nix -----------------------------------------------------------------
   nix = {
     settings = {
-      # Dedup the store on a weekly timer (below) instead of on every write,
+      # Dedup the store on a daily timer (below) instead of on every write,
       # which slows each build.
       auto-optimise-store = lib.mkForce false;
       # 15 GB RAM: at most 3 builds x 4 threads, so big Rust/C++ builds don't
@@ -85,7 +86,7 @@
   # Idle policy alone doesn't bound cgroup CPU share; a low weight does.
   systemd.services.nix-daemon.serviceConfig.CPUWeight = 10;
 
-  # The weekly store dedup yields to everything, like the daemon above.
+  # The daily store dedup yields to everything, like the daemon above.
   systemd.services.nix-optimise.serviceConfig = {
     CPUSchedulingPolicy = "idle";
     IOSchedulingClass = "idle";

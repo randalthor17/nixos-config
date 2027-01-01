@@ -11,7 +11,7 @@
 #          -> FMAPO in COMMUNICATIONS mode at 16 kHz, 10 ms blocks
 #          -> mild residual-echo suppression on the mono result (speexdsp, echo only, at most -12 dB; -6 dB while
 #             the talker speaks): turns down the warbling FMAPO's noise suppressor makes of the leftover echo.
-#             FMPW_RES = "0" in the environment below switches it off.
+#             Setting FMPW_RES=0 in its environment switches it off.
 #     -> "X1 Microphone", the default source
 #
 # Echo: with the speakers loud only ~10 dB of their sound is removed (they distort, which a linear filter can't

@@ -23,5 +23,5 @@
 
   home.username = "rand";
   home.homeDirectory = "/home/rand";
-  home.stateVersion = "26.11"; # match system.stateVersion
+  home.stateVersion = "26.11"; # match hosts/nixos (x1 is 27.05)
 }

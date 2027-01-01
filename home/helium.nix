@@ -18,7 +18,7 @@
     "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder,VaapiIgnoreDriverChecks"
   ];
 
-  # Default browser (Zen stays installed, in "Open with"). Set with xdg-mime on
+  # Default browser (Zen is disabled; see flake.nix). Set with xdg-mime on
   # every switch rather than home-manager's xdg.mimeApps: that would make
   # ~/.config/mimeapps.list read-only, and apps register their own URL handlers
   # in it at runtime (Claude Code, Discord Phoenix, MATLAB).

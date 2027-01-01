@@ -33,7 +33,7 @@
   services.flatpak = {
     enable = true;
     # Flathub apps + every runtime (incl. the bundles' runtimes): weekly, and on
-    # each rebuild. Bundles: pkgs/flatpak-bundles.json. VESTA: flats remote above.
+    # each rebuild. Bundles: pkgs/flatpak-bundles.json. VESTA: flats remote below.
     update.auto = {
       enable = true;
       onCalendar = "weekly";

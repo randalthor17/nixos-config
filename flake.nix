@@ -42,7 +42,7 @@
 
     # Dux Shell plugins (system plugins in /etc, see modules/nixos/dux-plugins.nix).
     # Inputs named dux-plugin-* are bumped by .github/workflows/bump-dux-plugins.yml
-    # and the `update-plugins` alias (home/shell.nix); keep the prefix.
+    # and the `update-plugins` command (home/shell.nix); keep the prefix.
     dux-plugin-nix-monitor.url = "github:antonjah/nix-monitor";
     dux-plugin-official = {
       url = "github:duxlabs-dev/dux-plugins";
@@ -73,7 +73,7 @@
       flake = false;
     };
 
-    # Declarative flatpaks (qBittorrent), see modules/nixos/services.nix.
+    # Declarative flatpaks (qBittorrent), see modules/nixos/services.nix and hosts/nixos/flatpaks.nix.
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
     # Battery + keyboard backlight for the MK75 keyboard and ATK VXE R1 NK mouse.
